@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Detox 7",
+  "short_name": "Detox 7",
+  "description": "7 ngày dopamine detox: kế hoạch sáng, tập trung, nhật ký tối và học code không AI.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#2764e9",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

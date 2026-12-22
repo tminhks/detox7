@@ -1,0 +1,1888 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'">
+<meta name="theme-color" content="#2764e9">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Detox 7 · Hôm nay</title>
+<style>
+:root{color-scheme:light;--bg:#f4f7fb;--card:#fff;--ink:#142744;--sub:#576b85;--line:#dfe7f1;--pale:#f4f7fc;--blue:#245fe2;--main:#235fe7;--tint:#eaf1ff;--teal:#087469;--mint:#e1f6f1;--warn:#a34e1b;--sand:#fff3e6;--shade:0 3px 9px #1b427408;--radius:21px}
+[data-dark]{color-scheme:dark;--bg:#0c1422;--card:#151f32;--ink:#eaf2ff;--sub:#afc0d9;--line:#30415b;--pale:#202e46;--blue:#95bbff;--main:#2e67e7;--tint:#1f365d;--teal:#79e4d3;--mint:#123b3d;--warn:#ffbd8c;--sand:#472e22;--shade:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button,input,textarea,select,summary{outline-offset:4px}
+button,summary,label:has(input[type=checkbox]){cursor:pointer}
+button{display:inline-flex;justify-content:center;align-items:center;gap:9px;min-height:44px;padding:9px 16px;border:1px solid transparent;border-radius:12px;background:transparent;font-weight:600;line-height:1.25;transition:background .15s,box-shadow .15s}
+button:hover:not(:disabled){background:var(--pale)}
+button:disabled{cursor:default;opacity:.55}
+:focus-visible{outline:3px solid #569cff}
+[hidden]{display:none!important}
+svg.i{display:inline-block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+h1,h2,h3,p{margin:0}
+h1{font-size:36px;letter-spacing:-1px;line-height:1.18}
+h2{font-size:22px;line-height:1.25;letter-spacing:-.5px}
+h3{font-size:18px}
+small,.small{font-size:14px}
+.sub,small{color:var(--sub)}
+.wrap{width:min(1152px,94%);margin:auto}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.flex,.row,.head,.brand,nav,.tag,.title,.acts,.meta{display:flex;align-items:center;gap:12px}
+.row,.head{justify-content:space-between}
+.head{min-height:78px}
+.brand{font-size:25px;letter-spacing:-1px;font-weight:750;gap:10px;white-space:nowrap}
+.brand b{color:var(--blue)}
+.brand svg{width:42px;height:42px}
+nav{gap:5px}
+nav button{color:var(--sub)}
+nav button.on,button.on,button.on:hover:not(:disabled){background:var(--tint);color:var(--blue)}
+.icon{width:44px;padding:0;flex:none}
+.ghost,.icon{border-color:var(--line);background:var(--card)}
+.acts{gap:10px}
+.acts .i:last-child:not(:first-child){width:15px}
+main{padding:26px 0 36px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#d6eaff;border-radius:24px;margin-bottom:22px;box-shadow:inset 0 0 0 1px #3269a510}
+.art,.veil{position:absolute;inset:0;z-index:-2}
+.art svg{width:100%;height:100%;display:block}
+.veil{z-index:-1;background:linear-gradient(90deg,#e4f1ff 1%,#e4f1fff7 25%,#e4f1ffd9 37%,#e4f1ff00 63%)}
+[data-dark] .art{filter:brightness(.57) saturate(.88)}
+[data-dark] .veil{background:linear-gradient(90deg,#172c4b 8%,#172c4bf7 31%,#172c4b00 73%)}
+.heroText{padding:26px 34px 28px}
+.kicker{font-size:14px;font-weight:700;color:#275a9f;gap:8px;letter-spacing:.2px}
+[data-dark] .kicker{color:#b2d4ff}
+.kicker .i{width:18px}
+.trial{font-size:12px;letter-spacing:0;border-radius:8px;background:#ffffffa6;color:#30599b;padding:2px 8px;white-space:nowrap}
+[data-dark] .trial{background:#29476c;color:#cfe0ff}
+@media(max-width:490px){.trial{display:none}}
+.hero h1{font-size:40px;margin:9px 0 9px;letter-spacing:-1.3px}
+.hero h1 span{font-weight:500;color:var(--sub);font-size:29px}
+.meta{gap:16px;font-size:16px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.meta div{display:flex;align-items:center;gap:7px}
+.meta div+div{border-left:1px solid #859fc770;padding-left:16px}
+.meta .i{color:var(--blue);width:19px}
+.meta div+div .i{color:#e87732;fill:#ffb46555}
+.days{display:flex;gap:9px;margin-top:21px}
+.days button{position:relative;flex-direction:column;gap:2px;width:59px;padding:7px 0;border-radius:13px;background:#ffffffb8;border:1px solid #fff9;font-size:14px;color:#536884}
+.days button:hover:not(:disabled){background:white;color:#17345e}
+.days b{font-size:20px;color:#152e4e}
+.days button.picked,.primary,.days button.picked:hover:not(:disabled){color:white;background:var(--main);border-color:transparent;box-shadow:0 4px 10px #245fe321}
+.days .picked b{color:white}
+.days .done:after{content:'✓';position:absolute;top:-6px;right:-5px;background:#08796a;color:white;border-radius:50%;width:19px;height:19px;line-height:19px}
+[data-dark] .days button:not(.picked){background:#203754df;color:#cbdeff;border-color:#3c516b}
+[data-dark] .days b{color:white}
+.cols{display:grid;grid-template-columns:1.08fr 1fr;gap:22px;align-items:start}
+.stack{display:grid;gap:20px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shade);min-width:0}
+.title{gap:11px}
+.tile{width:39px;height:39px;display:grid;place-items:center;color:var(--blue);background:var(--tint);border-radius:12px;flex:none}
+.tile .i{width:23px;height:23px}
+.tag{font-size:14px;font-weight:600;color:var(--blue);background:var(--tint);padding:5px 12px;border-radius:30px;gap:6px;white-space:nowrap}
+.tag .i{width:16px;height:16px}
+.progress{height:7px;background:var(--pale);border-radius:20px;overflow:hidden;margin:18px 0 9px}
+.progress i{background:var(--main);height:100%;display:block;border-radius:20px;transition:width .22s}
+.check{display:flex;align-items:center;gap:14px;min-height:50px;padding:10px 0;font-size:17px;overflow-wrap:anywhere}
+.check+.check{border-top:1px solid var(--line)}
+.check:has(:checked){color:var(--sub)}
+input[type=checkbox]{appearance:none;border:2px solid #aabbd1;border-radius:7px;flex:none;width:24px;height:24px;display:grid;place-items:center;margin:0;cursor:pointer}
+input[type=checkbox]:checked{background:var(--main);border-color:var(--main)}
+input[type=checkbox]:checked:before{content:'';width:6px;height:12px;border:solid white;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+input:not([type=checkbox]),textarea,select{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:46px;min-width:0}
+input::placeholder,textarea::placeholder{color:var(--sub);opacity:.91}
+input:focus,textarea:focus{border-color:var(--blue)}
+textarea{resize:vertical;line-height:1.55}
+.field{display:grid;gap:7px;font-weight:600;min-width:0}
+.field textarea,.field input,.field select{font-weight:400}
+.sleep{background:var(--pale);padding:12px 15px;border-radius:14px;margin-top:12px;font-weight:600}
+.sleep input[type=number]{width:87px;text-align:center;font-size:18px;padding:7px}
+.sleep .i{color:var(--blue)}
+.sleep .flex{gap:8px}
+.segment{display:flex;gap:5px;background:var(--pale);border-radius:13px;padding:4px;margin:20px 0 15px}
+.segment button{flex:1;color:var(--sub);padding:6px;min-height:39px;font-size:16px;border-radius:10px}
+.segment .on,.segment .on:hover:not(:disabled){background:var(--card);color:var(--blue);box-shadow:0 1px 5px #17365122}
+#customBox{margin-bottom:12px}
+.watch{position:relative}
+#clock,#urgeClock{text-align:center;line-height:1.12;font-size:clamp(62px,6.3vw,82px);font-weight:650;letter-spacing:-3px;font-variant-numeric:tabular-nums;margin:13px auto 17px}
+#clock.running{color:var(--blue)}
+.task{position:relative;display:block}
+.task input{padding-left:43px}
+.task .i{position:absolute;top:14px;left:14px;color:var(--sub);width:19px}
+.controls{display:flex;gap:10px}
+.controls button{flex:auto;min-height:50px}
+.controls .primary{flex:2;font-size:17px}
+.primary:hover:not(:disabled){background:#134fcf}
+.primary .i{fill:currentColor;width:18px}
+.urge{position:relative;overflow:hidden;background:var(--mint);color:var(--teal);border:1px solid #24958a27;border-radius:var(--radius);padding:21px 24px;gap:14px;justify-content:flex-start;text-align:left;min-height:100px;width:100%}
+.urge:hover:not(:disabled){background:var(--mint);box-shadow:inset 0 0 0 2px #239c8850}
+.urge strong{display:block;font-size:21px;letter-spacing:-.4px}
+.urge span{display:block;margin-top:5px;font-size:15px;font-weight:500}
+.urge .wave{width:51px;flex:none}
+.urge .i{margin-left:auto}
+.notes{margin-top:22px}
+.notesGrid,.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.notesGrid{margin-top:22px;gap:32px}
+.score{display:flex;gap:5px;margin-top:8px}
+.score button{flex:1;min-width:0;padding:4px 0;border-color:var(--line)}
+.score button.on{background:var(--main);color:#fff}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pills button{border-color:var(--line);min-height:40px;padding:8px 14px}
+.pills .on{border-color:var(--blue)}
+.warning{background:var(--sand);color:var(--warn)}
+.warning:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--warn);background:var(--sand)}
+.lead{margin:6px 0 24px}
+.lead p{margin-top:8px}
+.listItem{padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.listItem:last-child{border:0}
+.listItem p{white-space:pre-wrap;margin-top:6px}
+.log{max-height:355px;overflow:auto}
+.empty{color:var(--sub);margin-top:16px}
+.blue{color:var(--blue)}
+.textBtn{padding:3px;min-height:36px;color:var(--blue)}
+.caption{font-size:14px;color:var(--sub);margin-top:12px}
+.footer{padding:22px 0 32px;color:var(--sub);font-size:14px;text-align:center}
+.footer .i{width:17px;margin-right:5px}
+dialog{width:min(480px,94vw);border:none;border-radius:22px;background:var(--card);padding:26px;color:var(--ink);box-shadow:0 16px 80px #0c204042}
+dialog::backdrop{background:#081a3866;backdrop-filter:blur(4px)}
+dialog>.row{margin-bottom:16px}
+dialog .stack{gap:16px}
+#urgeClock{color:var(--teal);margin:0}
+#suggest{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--teal);background:var(--mint);padding:16px;border-radius:15px;font-weight:600;font-size:19px;overflow-wrap:anywhere}
+#toast,#fault{position:fixed;z-index:8;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;border-radius:14px;color:white;background:#172c47;box-shadow:0 8px 32px #0f264e30;padding:14px 22px;text-align:center}
+#fault{background:#9b351e;position:sticky;top:0;left:0;transform:none;width:auto;border-radius:0}
+.plot{display:flex;align-items:stretch;gap:5px;margin-top:14px}
+.col{display:flex;flex:1;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.track{height:110px;display:flex;align-items:flex-end;background:var(--pale);width:min(32px,75%);border-radius:7px}
+.track i{width:100%;border-radius:7px;background:var(--bar)}
+.col b,.col span{font-size:14px}
+.col span{color:var(--sub)}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px}
+td,th{padding:13px 2px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+th{color:var(--sub)}
+.center{text-align:center;padding:48px 16px}
+.center .tile{margin:0 auto 20px;width:64px;height:64px;border-radius:50%}
+.center .tile .i{width:30px;height:30px}
+.center h2{margin-bottom:10px}
+.morning{margin-bottom:22px}
+.hint{margin:2px 0 10px}
+.mtask{display:grid;grid-template-columns:24px minmax(0,1fr) 132px;gap:10px;align-items:center}
+.mtask+.mtask{margin-top:10px}
+.mtask:has(:checked) input:not([type=checkbox]){color:var(--sub);text-decoration:line-through}
+.ifthen{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:center;font-weight:600}
+.notesGrid+.notesGrid{border-top:1px solid var(--line);padding-top:22px}
+.next{display:grid;gap:8px}
+.quick{margin:0 0 12px}
+.quick:empty{display:none}
+.quick button{display:block;min-height:36px;padding:6px 12px;font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lessonNav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.lessonNav button{position:relative;border-color:var(--line);background:var(--card);min-height:40px;padding:7px 14px}
+.lessonNav .done:after{content:'✓';position:absolute;top:-6px;right:-5px;background:#08796a;color:#fff;border-radius:50%;width:18px;height:18px;line-height:18px;font-size:12px}
+.lesson{line-height:1.65;max-width:920px}
+.lesson h3{margin:28px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+.lesson h4{margin:16px 0 6px;font-size:16px}
+.lesson p+p,.lesson p+pre,.lesson pre+p{margin-top:8px}
+.lesson ul,.lesson ol:not(.steps){padding-left:22px;margin:8px 0}
+.lesson li+li{margin-top:4px}
+.lesson pre{background:var(--pale);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0 4px;overflow:auto;font:14px/1.55 Consolas,"Cascadia Mono",monospace;white-space:pre;tab-size:4}
+.lesson code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.92em;background:var(--pale);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.lesson pre code{background:none;padding:0;font-size:inherit}
+.lesson details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.lesson details[open]{background:var(--pale)}
+.lesson summary{font-weight:600}
+.lesson details>:not(summary){margin-top:8px}
+.lesson table{text-align:left;font-size:15px;margin:8px 0}
+.lesson td,.lesson th{text-align:left;padding:8px 8px 8px 0;vertical-align:top}
+.lesson .copy{margin-bottom:4px}
+.note{background:var(--tint);border-radius:12px;padding:12px 14px;margin:12px 0}
+.note.warn{background:var(--sand);color:var(--warn)}
+.taskLine{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--pale);border-radius:14px;padding:12px 16px;margin:16px 0 4px}
+.taskLine p{font-weight:600}
+ol.steps{list-style:none;padding:0;margin:8px 0;counter-reset:step}
+ol.steps>li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+ol.steps>li>input{margin-top:3px}
+ol.steps>li>div:before{counter-increment:step;content:'Bước ' counter(step) '. ';font-weight:700}
+ol.steps>li:has(:checked)>div{color:var(--sub)}
+.lockBox{background:var(--pale);border-radius:14px;padding:16px;display:grid;gap:8px}
+.lockBox .progress{margin:4px 0}
+#print{display:none}
+@media print{
+@page{size:A4;margin:13mm 16mm}
+html,body{background:#fff!important;color:#000!important;color-scheme:light}
+body>:not(#print){display:none!important}
+#print{display:block}
+.sheet{break-after:page;color:#000;font:12pt/1.4 "Segoe UI",Arial,sans-serif}
+.sheet:last-child{break-after:auto}
+.sh{display:flex;align-items:baseline;gap:18px;border-bottom:2px solid #000;padding-bottom:6px;font-size:16pt}
+.sh small{margin-left:auto;font-size:10pt;color:#444}
+.sheet h3{font-size:10.5pt;text-transform:uppercase;letter-spacing:1px;margin:16px 0 0;color:#333}
+.ln{display:flex;align-items:flex-end;gap:8px;min-height:2.7em}
+.ln span{flex:1;border-bottom:1px solid #777;height:1.5em}
+.ln span.s{flex:0 0 30mm}
+.ln span.free{height:4em}
+.ln em{font-style:normal}
+.cl{columns:2;list-style:none;padding:0;margin:8px 0 0;font-size:10.5pt;line-height:1.6}
+}
+@media(max-width:970px){
+.head{flex-wrap:wrap;padding:12px 0 8px;gap:6px}
+nav{order:3;width:100%;justify-content:center}
+nav button{flex:1}
+.card{padding:20px}
+.cols{gap:16px}
+h2{font-size:20px}
+.tag{padding:5px 9px}
+.controls button{padding:10px}
+.sleep{padding:10px}
+}
+@media(max-width:800px){
+.cols,.notesGrid{grid-template-columns:1fr}
+.morning{margin-bottom:16px}
+.wrap{width:min(94%,650px)}
+.heroText{padding:22px}
+.veil{background:linear-gradient(90deg,#e4f1fff5 0%,#e4f1ffcc 46%,transparent 100%)}
+.art{left:-28%}
+nav button{padding:8px 4px;font-size:15px;gap:6px}
+.hero h1{font-size:34px}
+main{padding-top:16px}
+}
+@media(max-width:560px){
+.brand{font-size:22px}
+.brand svg{width:37px;height:37px}
+.acts button{padding:9px;gap:6px}
+nav button{flex-direction:column;font-size:13px;white-space:nowrap}
+.heroText{padding:18px 14px 15px}
+.hero h1{font-size:29px;margin:10px 0}
+.kicker{font-size:12px}
+.meta{font-size:14px;flex-direction:column;gap:4px;align-items:start}
+.meta div+div{padding:0;border:none}
+.art{left:-80%;right:-14%}
+.days{gap:5px;margin-top:16px}
+.days button{flex:1;font-size:12px;border-radius:10px;background:#ffffffed}
+.days b{font-size:17px}
+.hero{margin-bottom:16px}
+.card,dialog{padding:17px}
+.check{font-size:16px;gap:11px}
+.sleep{font-size:15px}
+.sleep input[type=number]{width:67px}
+.sleep .i{display:none}
+.urge{padding:18px 14px;gap:10px}
+.urge span{font-size:14px}
+.urge .wave{width:40px}
+.notes>.row,.lead{align-items:flex-start;flex-direction:column}
+.pair{grid-template-columns:1fr}
+.title{gap:7px}
+.tile{width:35px;height:35px}
+h2{font-size:19px}
+.tag{font-size:13px}
+.col b,.col span,table{font-size:12px}
+.segment button{font-size:15px}
+.score{gap:3px}
+.score button{min-height:40px;border-radius:8px}
+.mtask{grid-template-columns:24px minmax(0,1fr);gap:6px 10px}
+.mtask input[data-mtime]{grid-column:2;width:150px;min-height:40px;padding:7px 12px}
+.mtask+.mtask{margin-top:14px}
+.lessonNav{gap:6px}
+.lessonNav button{padding:6px 10px;font-size:14px;min-height:38px}
+.taskLine{flex-direction:column;align-items:stretch}
+.lesson pre{font-size:13px;padding:10px}
+}
+</style>
+</head>
+<body>
+<div id="fault" role="alert" hidden></div>
+<header><div class="wrap head">
+<div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="14" fill="#2764e9"/><circle cx="28.5" cy="13" r="4" fill="#ffe0a3"/><path d="M5 30 17 12 26 25 31 19 40 32H6" fill="#b6deff"/><path d="M5 31 17 13 20 18 11 31Z" fill="white"/><path d="M5 31Q15 35 25 27T40 27V34H5" fill="#2764e9"/><path d="M7 32Q15 36 26 29T38 28" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/></svg><span>Detox <b>7</b></span></div>
+<nav aria-label="Trang"></nav>
+<div class="acts"><button id="theme" class="icon"></button><button id="data" class="ghost"></button></div>
+</div></header>
+<main class="wrap" id="main"></main>
+<div class="wrap footer" id="footer"></div>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="print" aria-hidden="true"></div>
+<!-- Nội dung tab Học. Số liệu trong "Kiểm tra kết quả" lấy từ lời giải mẫu chạy trên dữ liệu Open-Meteo thật (tải 18/12/2026). -->
+<template id="lessons">
+
+<article data-lesson="0" data-title="Chuẩn bị · làm trước 24/12" data-task="Cài Python, thư viện và tải dữ liệu cho tuần học">
+<p class="note">Bài này <b>được dùng AI và Google thoải mái</b>, vì đây là cài đặt, chưa phải học. Mất khoảng 30–45 phút. Xong bài này thì sáng 24/12 bạn chỉ việc ngồi xuống và viết code.</p>
+
+<h3>Các bước</h3>
+<ol class="steps">
+<li>Cài <b>Python 3.12</b> từ python.org/downloads. Ở màn hình đầu tiên của bộ cài, <b>tick ô “Add python.exe to PATH”</b> rồi bấm Install Now. Mở một terminal mới, gõ lệnh dưới đây, phải thấy <code>Python 3.12.x</code>.
+<pre data-copy>python --version</pre></li>
+<li>Cài <b>VS Code</b> từ code.visualstudio.com. Mở Extensions (Ctrl+Shift+X), cài extension <b>Python</b> của Microsoft.</li>
+<li>Git đã có sẵn trên máy. Cài tên và email dùng chung cho mọi repo (email noreply của GitHub, để email thật không bị lộ):
+<pre data-copy>git config --global user.name "tminhks"
+git config --global user.email "272168720+tminhks@users.noreply.github.com"</pre></li>
+<li>Tạo thư mục <code>du-bao-dien-bien</code>, ví dụ trong Documents. Trong VS Code chọn File → Open Folder → chọn thư mục đó. Mở terminal bằng Terminal → New Terminal (Ctrl+`). Từ giờ mọi lệnh đều chạy trong terminal này.</li>
+<li>Cài 3 thư viện, rồi kiểm tra. Lệnh thứ hai phải in ra <code>OK</code>.
+<pre data-copy>python -m pip install pandas matplotlib scikit-learn</pre>
+<pre data-copy>python -c "import pandas, matplotlib, sklearn; print('OK')"</pre></li>
+<li>Tải sẵn 2 file dữ liệu vào thư mục (để tuần detox không phải lên mạng). Chạy từng lệnh trong terminal của VS Code:
+<pre data-copy>curl.exe -o dien_bien_2025.csv "https://archive-api.open-meteo.com/v1/archive?latitude=21.39&amp;longitude=103.02&amp;start_date=2025-01-01&amp;end_date=2025-12-31&amp;daily=temperature_2m_mean,precipitation_sum&amp;timezone=Asia%2FBangkok&amp;format=csv"</pre>
+<pre data-copy>curl.exe -o dien_bien_2020_2025.csv "https://archive-api.open-meteo.com/v1/archive?latitude=21.39&amp;longitude=103.02&amp;start_date=2020-01-01&amp;end_date=2025-12-31&amp;daily=temperature_2m_mean,precipitation_sum&amp;timezone=Asia%2FBangkok&amp;format=csv"</pre>
+Gõ <code>dir</code>: phải thấy 2 file, khoảng 8 KB và 47 KB.</li>
+<li>Chạy thử: tạo file <code>hello.py</code> có một dòng <code>print("Xin chào")</code>, rồi chạy <code>python hello.py</code>. Thấy chữ Xin chào là xong.</li>
+</ol>
+
+<h3>Đường link dữ liệu nghĩa là gì?</h3>
+<p>Link trên là một lời “hỏi” gửi cho máy chủ Open-Meteo. Mỗi phần sau dấu <code>?</code> là một tham số, nối với nhau bằng <code>&amp;</code>:</p>
+<table><tbody>
+<tr><td><code>latitude=21.39&amp;longitude=103.02</code></td><td>Tọa độ Điện Biên Phủ</td></tr>
+<tr><td><code>start_date=…&amp;end_date=…</code></td><td>Khoảng thời gian</td></tr>
+<tr><td><code>daily=temperature_2m_mean,precipitation_sum</code></td><td>Mỗi ngày lấy nhiệt độ trung bình (đo ở độ cao 2 m) và tổng lượng mưa</td></tr>
+<tr><td><code>timezone=Asia%2FBangkok</code></td><td>Múi giờ GMT+7 (<code>%2F</code> là dấu <code>/</code> đã mã hóa)</td></tr>
+<tr><td><code>format=csv</code></td><td>Trả về file CSV thay vì JSON</td></tr>
+</tbody></table>
+<p>Đây chính là cách gọi <b>API</b>. Sau này làm AI Engineer, bạn sẽ gọi API của Claude hay OpenAI theo đúng kiểu này.</p>
+
+<h3>Lỗi hay gặp</h3>
+<table><thead><tr><th>Bạn thấy</th><th>Nghĩa là / cách sửa</th></tr></thead><tbody>
+<tr><td>Gõ <code>python</code> thì mở Microsoft Store, hoặc báo “Python was not found”</td><td>Chưa tick “Add to PATH”. Chạy lại bộ cài → Modify, hoặc vào Settings → Apps → Advanced app settings → App execution aliases, tắt python.exe và python3.exe. Mở terminal mới rồi thử lại.</td></tr>
+<tr><td><code>pip</code> is not recognized</td><td>Dùng <code>python -m pip</code> thay cho <code>pip</code>.</td></tr>
+<tr><td>Đã cài thư viện mà VS Code vẫn báo <code>ModuleNotFoundError</code></td><td>VS Code đang dùng một bản Python khác. Ctrl+Shift+P → “Python: Select Interpreter” → chọn Python 3.12.</td></tr>
+<tr><td><code>curl: (6) Could not resolve host</code></td><td>Mất mạng. Kiểm tra kết nối rồi chạy lại.</td></tr>
+</tbody></table>
+</article>
+
+<article data-lesson="1" data-title="Ngày 1 · Tự đọc dữ liệu" data-task="In nhiệt độ trung bình 12 tháng 2025 ở Điện Biên (Python thuần)">
+<p class="note"><b>Mục tiêu:</b> viết <code>nhiet_do.py</code> bằng Python thuần (module <code>csv</code>, chưa dùng pandas), in ra nhiệt độ trung bình từng tháng năm 2025. <b>Học được:</b> đọc file, vòng lặp, chuỗi, số, dictionary.</p>
+
+<h3>Kiến thức cần</h3>
+<h4>1. Mọi thứ đọc từ file đều là chuỗi</h4>
+<p><code>"16.9"</code> là chuỗi (str), không phải số. Muốn tính toán phải đổi kiểu:</p>
+<pre>float("16.9")      # 16.9   (số thực)
+int("03")          # 3      (số nguyên)
+"16.9" + "1.2"     # "16.91.2"  ← nối chuỗi, không phải cộng!</pre>
+<h4>2. Cắt chuỗi</h4>
+<p>Vị trí đếm từ 0. <code>[a:b]</code> lấy từ vị trí a đến <b>trước</b> vị trí b.</p>
+<pre>s = "2025-03-15"
+s[0:4]     # "2025"
+s[5:7]     # "03"
+s[8:10]    # "15"</pre>
+<h4>3. Đọc file CSV và đánh số dòng</h4>
+<p><code>csv.reader</code> biến mỗi dòng thành một list các ô. <code>enumerate</code> cho thêm số thứ tự <code>i</code>, bắt đầu từ 0. Ví dụ với file điểm (không phải bài hôm nay):</p>
+<pre>import csv
+
+with open("diem.csv", encoding="utf-8") as f:
+    for i, dong in enumerate(csv.reader(f)):
+        print(i, dong)
+
+# 0 ['mon', 'diem']
+# 1 ['Toan', '8.5']
+# 2 ['Van', '7']</pre>
+<p><code>encoding="utf-8"</code> là bắt buộc trên Windows nếu file có ký tự như °C hay tiếng Việt. Thiếu nó, Windows đọc bằng bảng mã cũ và chữ sẽ bị méo.</p>
+<p><code>continue</code> bỏ qua phần còn lại của vòng lặp và nhảy sang dòng tiếp theo. <code>break</code> thoát hẳn vòng lặp.</p>
+<h4>4. Dictionary để gom nhóm</h4>
+<p>Dict là bảng tra “key → value”. Mẫu gom nhóm dùng suốt cả tuần:</p>
+<pre>chi_tieu = [("an uong", 50), ("di lai", 20), ("an uong", 35)]
+tong = {}
+for loai, tien in chi_tieu:
+    tong[loai] = tong.get(loai, 0) + tien
+print(tong)   # {'an uong': 85, 'di lai': 20}</pre>
+<p><code>tong.get(loai, 0)</code>: nếu đã có key thì lấy giá trị, chưa có thì trả về 0. Nhờ vậy không bị lỗi lần đầu gặp key mới.</p>
+<h4>5. In đẹp bằng f-string</h4>
+<pre>x = 26.0666
+print(f"Trung bình: {x:.1f} °C")   # Trung bình: 26.1 °C   (.1f = 1 chữ số thập phân)
+print(f"Tháng {7:2d}")              # Tháng  7   (2d = số nguyên, rộng 2 ô)</pre>
+
+<h3>Các bước</h3>
+<ol class="steps">
+<li>Mở <code>dien_bien_2025.csv</code> bằng Notepad (chuột phải → Open with → Notepad). Ghi vào sổ: dòng có ngày <code>2025-01-01</code> là dòng thứ mấy nếu đếm từ 0, <b>tính cả dòng trống</b>? Cột thứ hai là gì, đơn vị gì?</li>
+<li>Tạo <code>nhiet_do.py</code>. Dùng <code>csv.reader</code> + <code>enumerate</code> in ra <code>i</code> và <code>dong</code>, dừng sau 6 dòng (<code>if i == 6: break</code>). Dòng trống hiện ra trong Python trông thế nào?</li>
+<li>Bỏ qua các dòng không phải dữ liệu bằng <code>continue</code>. Đếm số dòng dữ liệu bằng một biến đếm: phải ra <b>365</b>.</li>
+<li>Với mỗi dòng dữ liệu: lấy tháng từ chuỗi ngày, đổi nhiệt độ sang số, cộng dồn vào 2 dict <code>tong</code> và <code>dem</code>.</li>
+<li>In 12 dòng theo thứ tự tháng 1 → 12, dạng <code>Tháng  1: 16.8 °C</code>.</li>
+<li>Lưu bằng git. Chạy từng lệnh:
+<pre data-copy>git init</pre>
+<pre data-copy>git add nhiet_do.py dien_bien_2025.csv dien_bien_2020_2025.csv</pre>
+<pre data-copy>git commit -m "Ngay 1: trung binh nhiet do theo thang"</pre></li>
+</ol>
+
+<h3>Gợi ý (mở lần lượt, chỉ mở cái tiếp theo khi thật sự kẹt)</h3>
+<details><summary>Gợi ý 1</summary><p>Mọi dòng không bắt đầu bằng ngày tháng đều phải bỏ, kể cả dòng trống và dòng tiêu đề có chữ “time”. Dùng cấu trúc <code>if i &lt; ___: continue</code>.</p></details>
+<details><summary>Gợi ý 2</summary><p>Có 4 dòng phải bỏ: i = 0, 1, 2, 3. Tháng là <code>int(dong[0][5:7])</code>. Nhiệt độ là <code>float(dong[1])</code>. Cộng dồn: <code>tong[thang] = tong.get(thang, 0) + nhiet</code>. Đếm cũng theo mẫu đó nhưng cộng 1.</p></details>
+<details><summary>Gợi ý 3 · khung code</summary>
+<pre>import csv
+
+tong = {}
+dem = {}
+with open("dien_bien_2025.csv", encoding="utf-8") as f:
+    for i, dong in enumerate(csv.reader(f)):
+        if i &lt; ___:
+            continue
+        thang = int(dong[0][___:___])
+        nhiet = ___(dong[1])
+        tong[thang] = tong.get(thang, 0) + ___
+        dem[thang] = ___
+
+for thang in range(1, 13):
+    print(f"Tháng {thang:2d}: {___:.1f} °C")</pre></details>
+
+<h3>Kiểm tra kết quả</h3>
+<pre>Tháng  1: 16.8 °C
+Tháng  2: 20.1 °C
+Tháng  3: 22.8 °C
+Tháng  4: 24.4 °C
+Tháng  5: 26.1 °C
+Tháng  6: 26.0 °C
+Tháng  7: 25.6 °C
+Tháng  8: 25.7 °C
+Tháng  9: 25.9 °C
+Tháng 10: 23.7 °C
+Tháng 11: 19.8 °C
+Tháng 12: 18.4 °C</pre>
+<p class="small sub">Lệch ±0,1 °C là bình thường nếu Open-Meteo đã cập nhật dữ liệu. Lệch nhiều hơn thì xem lại cách bỏ dòng và cách gom tháng.</p>
+
+<h3>Lỗi hay gặp</h3>
+<table><thead><tr><th>Dòng cuối của lỗi</th><th>Nghĩa là / cách sửa</th></tr></thead><tbody>
+<tr><td><code>IndexError: list index out of range</code></td><td>Đang đọc dòng trống (list rỗng <code>[]</code>) mà lấy <code>dong[1]</code>. Bỏ qua chưa đủ dòng đầu.</td></tr>
+<tr><td><code>ValueError: could not convert string to float: 'temperature_2m_mean (°C)'</code></td><td>Đang đổi dòng tiêu đề sang số. Bỏ thêm 1 dòng.</td></tr>
+<tr><td><code>FileNotFoundError: [Errno 2] No such file or directory</code></td><td>Terminal không đứng trong thư mục chứa file, hoặc gõ sai tên file. Gõ <code>dir</code> để xem đang ở đâu, có những file gì.</td></tr>
+<tr><td><code>KeyError: 1</code></td><td>Viết <code>tong[thang] += nhiet</code> khi tháng đó chưa có trong dict. Dùng <code>tong.get(thang, 0)</code>.</td></tr>
+<tr><td><code>TypeError: can only concatenate str (not "int") to str</code></td><td>Đang cộng chuỗi với số. Quên <code>int()</code> hoặc <code>float()</code>.</td></tr>
+<tr><td><code>IndentationError: expected an indented block</code></td><td>Sau dòng kết thúc bằng dấu <code>:</code> phải thụt vào 4 dấu cách.</td></tr>
+</tbody></table>
+
+<h3>Lời giải</h3>
+<div class="solution">
+<pre>import csv
+
+DUONG_DAN = "dien_bien_2025.csv"
+
+tong = {}  # tháng -> tổng nhiệt độ các ngày
+dem = {}   # tháng -> số ngày
+
+with open(DUONG_DAN, encoding="utf-8") as f:
+    doc = csv.reader(f)
+    for i, dong in enumerate(doc):
+        if i &lt; 4:  # bỏ 3 dòng thông tin + 1 dòng tiêu đề
+            continue
+        ngay = dong[0]             # "2025-01-01"
+        thang = int(ngay[5:7])     # lấy "01" rồi đổi thành số 1
+        nhiet = float(dong[1])     # "16.9" -> 16.9
+        tong[thang] = tong.get(thang, 0) + nhiet
+        dem[thang] = dem.get(thang, 0) + 1
+
+for thang in range(1, 13):
+    print(f"Tháng {thang:2d}: {tong[thang] / dem[thang]:.1f} °C")</pre>
+<p>Ý chính: trung bình = tổng ÷ số ngày, nên cần 2 dict chạy song song. Đọc xong lời giải thì <b>đóng lại và tự gõ lại từ đầu</b>, đừng chép.</p>
+</div>
+
+<h3>Tự kiểm tra</h3>
+<details><summary>Vì sao phải viết <code>float(dong[1])</code>?</summary><p><code>csv.reader</code> trả mọi ô dưới dạng chuỗi. Không đổi kiểu thì <code>+</code> sẽ nối chuỗi thay vì cộng số.</p></details>
+<details><summary><code>tong.get(thang, 0)</code> khác <code>tong[thang]</code> ở đâu?</summary><p><code>tong[thang]</code> báo KeyError khi chưa có key. <code>.get</code> trả về giá trị mặc định (ở đây là 0).</p></details>
+<details><summary>Nếu chạy đúng code này với file 2020–2025 thì ra gì?</summary><p>Vẫn ra 12 dòng, nhưng mỗi tháng là trung bình gộp của 6 năm, vì key chỉ có tháng. Muốn tách từng năm thì key phải gồm cả năm, ví dụ <code>ngay[0:7]</code> = <code>"2025-01"</code>.</p></details>
+</article>
+
+<article data-lesson="2" data-title="Ngày 2 · Tách thành hàm" data-task="Chia code thành hàm và trả lời 3 câu hỏi về năm 2025">
+<p class="note"><b>Mục tiêu:</b> viết lại code Ngày 1 thành các hàm, rồi trả lời: tháng nào nóng nhất, tháng nào lạnh nhất, ngày nào mưa nhiều nhất. <b>Học được:</b> <code>def</code>, <code>return</code>, tuple, <code>max</code> với <code>key</code>.</p>
+
+<h3>Kiến thức cần</h3>
+<h4>1. Hàm: nhận đầu vào, trả đầu ra</h4>
+<pre>def tong_tien(chi_tieu):
+    """Trả về tổng số tiền trong list chi tiêu."""
+    tong = 0
+    for loai, tien in chi_tieu:
+        tong += tien
+    return tong
+
+ket_qua = tong_tien([("an uong", 50), ("di lai", 20)])
+print(ket_qua)   # 70</pre>
+<p><code>chi_tieu</code> là <b>tham số</b>. <code>return</code> trả giá trị về cho chỗ gọi hàm. Biến tạo ra bên trong hàm (như <code>tong</code>) chỉ sống trong hàm đó.</p>
+<h4>2. <code>return</code> khác <code>print</code></h4>
+<p><code>print</code> chỉ hiện ra màn hình, giá trị không dùng tiếp được. Hàm không có <code>return</code> sẽ trả về <code>None</code>. Quy tắc cho hôm nay: <b>hàm chỉ tính và return, không print</b>. Chỉ phần chạy chính mới in.</p>
+<h4>3. Tuple và gỡ tuple</h4>
+<pre>dong = ("2025-01-01", 16.9, 0.0)   # tuple: giống list nhưng không sửa được
+ngay, nhiet, mua = dong             # gỡ ra 3 biến một lúc
+print(mua)                          # 0.0</pre>
+<h4>4. <code>max</code> / <code>min</code> với <code>key</code></h4>
+<pre>diem = {"Toan": 8.5, "Van": 7.0, "Anh": 9.0}
+max(diem, key=diem.get)          # 'Anh'  → trả về KEY có giá trị lớn nhất
+
+ban = [("An", 20), ("Binh", 23), ("Chi", 19)]
+max(ban, key=lambda x: x[1])     # ('Binh', 23) → so theo phần tử thứ 2</pre>
+<p><code>lambda x: x[1]</code> là hàm viết gọn trên một dòng, giống hệt <code>def lay(x): return x[1]</code>.</p>
+<h4>5. <code>if __name__ == "__main__":</code></h4>
+<p>Phần code đặt dưới dòng này chỉ chạy khi bạn chạy trực tiếp file. Nếu file khác <code>import</code> file này để dùng hàm thì phần đó không chạy. Đây là cách sắp xếp chuẩn của một file Python.</p>
+
+<h3>Các bước</h3>
+<ol class="steps">
+<li>Sao chép <code>nhiet_do.py</code> thành <code>ham.py</code>. Giữ bản Ngày 1 để so kết quả.</li>
+<li>Viết <code>doc_du_lieu(duong_dan)</code>: trả về list các tuple <code>(ngày, nhiệt độ, mưa)</code>. Thử: <code>len(...)</code> phải ra 365, phần tử đầu là <code>('2025-01-01', 16.9, 0.0)</code>.</li>
+<li>Viết <code>trung_binh_theo_thang(du_lieu)</code>: trả về dict tháng → nhiệt độ trung bình. So với kết quả Ngày 1.</li>
+<li>Viết <code>thang_nong_nhat(tb_thang)</code> và <code>thang_lanh_nhat(tb_thang)</code>.</li>
+<li>Viết <code>ngay_mua_nhieu_nhat(du_lieu)</code>: trả về cả tuple của ngày đó.</li>
+<li>Đặt phần gọi hàm và mọi lệnh <code>print</code> vào <code>if __name__ == "__main__":</code>. Không còn <code>print</code> nào bên trong hàm. Commit:
+<pre data-copy>git add ham.py</pre>
+<pre data-copy>git commit -m "Ngay 2: tach ham"</pre></li>
+</ol>
+
+<h3>Gợi ý</h3>
+<details><summary>Gợi ý 1</summary><p>Phần đọc file của Ngày 1 chuyển gần nguyên vào <code>doc_du_lieu</code>. Chỗ cộng dồn thì thay bằng <code>du_lieu.append(...)</code>. Lượng mưa ở <code>dong[2]</code>, cũng phải <code>float()</code>.</p></details>
+<details><summary>Gợi ý 2</summary><p><code>trung_binh_theo_thang</code> lặp qua list tuple: <code>for ngay, nhiet, mua in du_lieu:</code>. Tháng nóng nhất: <code>max(tb_thang, key=tb_thang.get)</code>. Ngày mưa nhiều nhất: so theo phần tử thứ 3 của tuple.</p></details>
+<details><summary>Gợi ý 3 · khung code</summary>
+<pre>import csv
+
+def doc_du_lieu(duong_dan):
+    du_lieu = []
+    with open(duong_dan, encoding="utf-8") as f:
+        for i, dong in enumerate(csv.reader(f)):
+            if i &lt; 4:
+                continue
+            du_lieu.append((___, ___, ___))
+    return ___
+
+def trung_binh_theo_thang(du_lieu):
+    tong, dem = {}, {}
+    for ngay, nhiet, mua in du_lieu:
+        ...
+    return {thang: tong[thang] / dem[thang] for thang in tong}
+
+def thang_nong_nhat(tb_thang):
+    return max(tb_thang, key=___)
+
+def ngay_mua_nhieu_nhat(du_lieu):
+    return max(du_lieu, key=lambda dong: ___)
+
+if __name__ == "__main__":
+    du_lieu = doc_du_lieu("dien_bien_2025.csv")
+    ...</pre></details>
+
+<h3>Kiểm tra kết quả</h3>
+<pre>365
+('2025-01-01', 16.9, 0.0)
+Tháng nóng nhất: 5 (26.1 °C)
+Tháng lạnh nhất: 1 (16.8 °C)
+Ngày mưa nhiều nhất: 2025-07-22 (57.4 mm)</pre>
+<p class="small sub">Tháng 5 (26,1) chỉ nóng hơn tháng 6 (26,0) một chút. Nếu bạn ra tháng 6 thì kiểm tra lại cách tính trung bình.</p>
+
+<h3>Lỗi hay gặp</h3>
+<table><thead><tr><th>Dòng cuối của lỗi</th><th>Nghĩa là / cách sửa</th></tr></thead><tbody>
+<tr><td><code>TypeError: 'NoneType' object is not iterable</code></td><td>Hàm quên <code>return</code> nên trả về None, rồi bạn lặp qua None.</td></tr>
+<tr><td><code>TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'</code></td><td>Cũng là quên <code>return</code>, rồi đem None đi cộng.</td></tr>
+<tr><td><code>NameError: name 'du_lieu' is not defined</code></td><td>Dùng biến của hàm khác. Biến trong hàm không ra ngoài được: hãy truyền qua tham số và nhận lại bằng return.</td></tr>
+<tr><td><code>TypeError: doc_du_lieu() missing 1 required positional argument: 'duong_dan'</code></td><td>Gọi hàm mà quên đưa đối số: <code>doc_du_lieu()</code> → <code>doc_du_lieu("dien_bien_2025.csv")</code>.</td></tr>
+</tbody></table>
+
+<h3>Lời giải</h3>
+<div class="solution">
+<pre>import csv
+
+
+def doc_du_lieu(duong_dan):
+    """Đọc file CSV, trả về list các bộ (ngày, nhiệt độ, lượng mưa)."""
+    du_lieu = []
+    with open(duong_dan, encoding="utf-8") as f:
+        doc = csv.reader(f)
+        for i, dong in enumerate(doc):
+            if i &lt; 4:
+                continue
+            du_lieu.append((dong[0], float(dong[1]), float(dong[2])))
+    return du_lieu
+
+
+def trung_binh_theo_thang(du_lieu):
+    """Trả về dict: tháng -> nhiệt độ trung bình."""
+    tong, dem = {}, {}
+    for ngay, nhiet, mua in du_lieu:
+        thang = int(ngay[5:7])
+        tong[thang] = tong.get(thang, 0) + nhiet
+        dem[thang] = dem.get(thang, 0) + 1
+    return {thang: tong[thang] / dem[thang] for thang in tong}
+
+
+def thang_nong_nhat(tb_thang):
+    return max(tb_thang, key=tb_thang.get)
+
+
+def thang_lanh_nhat(tb_thang):
+    return min(tb_thang, key=tb_thang.get)
+
+
+def ngay_mua_nhieu_nhat(du_lieu):
+    return max(du_lieu, key=lambda dong: dong[2])
+
+
+if __name__ == "__main__":
+    du_lieu = doc_du_lieu("dien_bien_2025.csv")
+    print(len(du_lieu))
+    print(du_lieu[0])
+    tb = trung_binh_theo_thang(du_lieu)
+    nong = thang_nong_nhat(tb)
+    lanh = thang_lanh_nhat(tb)
+    ngay, nhiet, mua = ngay_mua_nhieu_nhat(du_lieu)
+    print(f"Tháng nóng nhất: {nong} ({tb[nong]:.1f} °C)")
+    print(f"Tháng lạnh nhất: {lanh} ({tb[lanh]:.1f} °C)")
+    print(f"Ngày mưa nhiều nhất: {ngay} ({mua} mm)")</pre>
+<p>Dòng <code>{thang: ... for thang in tong}</code> là <b>dict comprehension</b>: cách viết gọn của một vòng for tạo dict mới.</p>
+</div>
+
+<h3>Tự kiểm tra</h3>
+<details><summary>Hàm có <code>print</code> nhưng không có <code>return</code> thì gọi hàm nhận được gì?</summary><p><code>None</code>. Màn hình vẫn hiện chữ, nhưng giá trị không dùng tiếp được.</p></details>
+<details><summary>Vì sao đưa <code>duong_dan</code> vào tham số thay vì viết cứng tên file trong hàm?</summary><p>Để dùng lại hàm cho file khác (như file 2020–2025 ở Ngày 5) mà không phải sửa hàm.</p></details>
+<details><summary><code>max(tb, key=tb.get)</code> trả về key hay value?</summary><p>Key, tức số tháng. Muốn có nhiệt độ thì lấy tiếp <code>tb[key]</code>.</p></details>
+</article>
+
+<article data-lesson="3" data-title="Ngày 3 · Làm lại bằng pandas" data-task="Làm lại Ngày 1–2 bằng pandas, kết quả phải khớp">
+<p class="note"><b>Mục tiêu:</b> làm lại toàn bộ Ngày 1–2 bằng pandas, so từng con số với bản tự viết. <b>Học được:</b> DataFrame, <code>read_csv</code>, <code>groupby</code>, ngày tháng trong pandas.</p>
+
+<h3>Kiến thức cần</h3>
+<h4>1. DataFrame là một bảng</h4>
+<p>DataFrame giống một sheet Excel: có hàng, có cột tên rõ ràng. Mỗi cột là một <b>Series</b>.</p>
+<pre>import pandas as pd
+
+df = pd.DataFrame({
+    "ngay": ["2025-01-03", "2025-01-20", "2025-02-05"],
+    "loai": ["an uong", "di lai", "an uong"],
+    "tien": [50, 20, 35],
+})
+print(df.head())    # xem vài dòng đầu
+print(df.shape)     # (3, 3) = (số hàng, số cột)
+print(df.dtypes)    # kiểu dữ liệu từng cột
+print(df["tien"])   # lấy 1 cột → Series</pre>
+<h4>2. Đọc CSV</h4>
+<pre>df = pd.read_csv("ten_file.csv", skiprows=2)   # bỏ 2 dòng thô đầu file
+df.columns = ["a", "b", "c"]                     # đặt lại tên cột cho ngắn</pre>
+<p>Khác với Ngày 1: pandas <b>cần</b> dòng tiêu đề để đặt tên cột, nên chỉ bỏ những dòng <b>trước</b> dòng tiêu đề.</p>
+<h4>3. Ngày tháng</h4>
+<pre>df["ngay"] = pd.to_datetime(df["ngay"])   # chuỗi → kiểu ngày tháng
+df["ngay"].dt.month                        # tháng của từng dòng
+df["ngay"].dt.year                         # năm của từng dòng</pre>
+<h4>4. <code>groupby</code> = vòng lặp + dict của Ngày 1</h4>
+<pre>df.groupby(df["ngay"].dt.month)["tien"].sum()
+# ngay
+# 1    70
+# 2    35</pre>
+<p>Đọc thành lời: “chia bảng thành nhóm theo tháng, lấy cột tiền, cộng từng nhóm”. Thay <code>.sum()</code> bằng <code>.mean()</code> thì ra trung bình. Thêm <code>.round(1)</code> để làm tròn.</p>
+<h4>5. Tìm vị trí lớn nhất</h4>
+<pre>s = df.groupby(df["ngay"].dt.month)["tien"].sum()
+s.idxmax()                  # 1  → nhãn (index) có giá trị lớn nhất
+i = df["tien"].idxmax()     # số dòng có tiền lớn nhất
+df.loc[i, "ngay"]           # lấy ô ở dòng i, cột "ngay"</pre>
+
+<h3>Các bước</h3>
+<ol class="steps">
+<li>Tạo <code>pandas_ban.py</code>. Đọc file <b>không</b> có <code>skiprows</code>, in <code>df.head()</code>. Ghi vào sổ: bảng bị sai ở đâu?</li>
+<li>Thêm <code>skiprows</code> cho đúng. In <code>df.head()</code> và <code>df.shape</code>: phải là <code>(365, 3)</code>.</li>
+<li>Đổi tên cột thành <code>["ngay", "nhiet_do", "mua"]</code>, chuyển cột ngày sang kiểu ngày tháng. In <code>df.dtypes</code>: cột ngay phải là <code>datetime64</code>.</li>
+<li>Nhiệt độ trung bình theo tháng bằng <code>groupby</code>, làm tròn 1 chữ số. So từng số với Ngày 1.</li>
+<li>Tháng nóng nhất, lạnh nhất và ngày mưa nhiều nhất, dùng <code>idxmax</code>, <code>idxmin</code>, <code>loc</code>.</li>
+<li>Tạo <code>README.md</code>, viết 3 dòng: pandas làm gọn những chỗ nào? Chỗ nào bạn hiểu được nhờ đã tự viết tay trước? Commit:
+<pre data-copy>git add pandas_ban.py README.md</pre>
+<pre data-copy>git commit -m "Ngay 3: lam lai bang pandas"</pre></li>
+</ol>
+
+<h3>Gợi ý</h3>
+<details><summary>Gợi ý 1</summary><p>Không có <code>skiprows</code>, pandas lấy dòng đầu file (latitude, longitude…) làm tên cột. Cần bỏ đúng các dòng nằm trước dòng <code>time,temperature_2m_mean…</code>, nhớ tính cả dòng trống.</p></details>
+<details><summary>Gợi ý 2</summary><p><code>skiprows=3</code>. Tháng: <code>df["ngay"].dt.month</code>. Trung bình: <code>df.groupby(df["ngay"].dt.month)["nhiet_do"].mean().round(1)</code>.</p></details>
+<details><summary>Gợi ý 3 · khung code</summary>
+<pre>import pandas as pd
+
+df = pd.read_csv("dien_bien_2025.csv", skiprows=___)
+df.columns = ["ngay", "nhiet_do", "mua"]
+df["ngay"] = pd.___(df["ngay"])
+
+tb_thang = df.groupby(df["ngay"].dt.___)["nhiet_do"].___().round(1)
+print(tb_thang)
+print("Tháng nóng nhất:", tb_thang.___())
+print("Tháng lạnh nhất:", tb_thang.___())
+print("Ngày mưa nhiều nhất:", df.loc[df["mua"].___(), "ngay"].date())</pre></details>
+
+<h3>Kiểm tra kết quả</h3>
+<pre>ngay
+1     16.8
+2     20.1
+3     22.8
+4     24.4
+5     26.1
+6     26.0
+7     25.6
+8     25.7
+9     25.9
+10    23.7
+11    19.8
+12    18.4
+Name: nhiet_do, dtype: float64
+Tháng nóng nhất: 5
+Tháng lạnh nhất: 1
+Ngày mưa nhiều nhất: 2025-07-22</pre>
+
+<h3>Lỗi hay gặp</h3>
+<table><thead><tr><th>Bạn thấy</th><th>Nghĩa là / cách sửa</th></tr></thead><tbody>
+<tr><td>Bảng có cột <code>latitude</code>, <code>longitude</code>… và dòng chứa chữ “time”</td><td>Quên <code>skiprows</code> hoặc bỏ sai số dòng.</td></tr>
+<tr><td><code>KeyError: 'nhiet_do'</code></td><td>Chưa đổi tên cột, hoặc gõ sai tên. In <code>df.columns</code> để xem tên thật.</td></tr>
+<tr><td><code>AttributeError: Can only use .dt accessor with datetimelike values</code></td><td>Quên <code>pd.to_datetime</code>, cột ngày vẫn là chuỗi.</td></tr>
+<tr><td><code>ModuleNotFoundError: No module named 'pandas'</code></td><td>Chưa cài pandas, hoặc VS Code chọn sai Python. Xem bài Chuẩn bị.</td></tr>
+</tbody></table>
+
+<h3>Lời giải</h3>
+<div class="solution">
+<pre>import pandas as pd
+
+df = pd.read_csv("dien_bien_2025.csv", skiprows=3)
+df.columns = ["ngay", "nhiet_do", "mua"]
+df["ngay"] = pd.to_datetime(df["ngay"])
+
+tb_thang = df.groupby(df["ngay"].dt.month)["nhiet_do"].mean().round(1)
+print(tb_thang)
+print("Tháng nóng nhất:", tb_thang.idxmax())
+print("Tháng lạnh nhất:", tb_thang.idxmin())
+print("Ngày mưa nhiều nhất:", df.loc[df["mua"].idxmax(), "ngay"].date())</pre>
+<p>Hơn 20 dòng của Ngày 1–2 gói lại còn khoảng 8 dòng. Nhưng <code>groupby</code> bên trong làm đúng việc bạn đã tự viết: lặp qua từng dòng và gom vào dict.</p>
+</div>
+
+<h3>Tự kiểm tra</h3>
+<details><summary>Ngày 1 bỏ 4 dòng, sao pandas chỉ bỏ 3?</summary><p>pandas cần dòng tiêu đề để đặt tên cột. Ngày 1 tự xử lý nên bỏ luôn cả dòng tiêu đề.</p></details>
+<details><summary>Nói bằng lời: <code>groupby</code> làm gì?</summary><p>Chia bảng thành các nhóm theo một giá trị (ở đây là tháng), rồi tính toán riêng trên từng nhóm.</p></details>
+<details><summary>Vì sao học viết tay trước rồi mới dùng pandas?</summary><p>Để biết pandas đang làm gì thay mình. Khi kết quả sai, bạn biết sai ở bước nào thay vì chỉ đổi lệnh cho đến khi chạy.</p></details>
+</article>
+
+<article data-lesson="4" data-title="Ngày 4 · Vẽ biểu đồ" data-task="Vẽ 2 biểu đồ nhiệt độ 2025 và viết 3 câu nhận xét">
+<p class="note"><b>Mục tiêu:</b> 2 file PNG (nhiệt độ theo ngày và trung bình theo tháng), cộng 3 câu nhận xét trong README. <b>Học được:</b> matplotlib, kể chuyện bằng dữ liệu.</p>
+
+<h3>Kiến thức cần</h3>
+<h4>1. Khung vẽ</h4>
+<pre>import matplotlib.pyplot as plt
+
+thang = [1, 2, 3]
+tien = [70, 35, 90]
+
+fig, ax = plt.subplots(figsize=(6, 3))   # fig = cả tờ giấy, ax = khung vẽ
+ax.bar(thang, tien)                      # biểu đồ cột
+ax.set_title("Chi tiêu theo tháng, 2025")
+ax.set_xlabel("Tháng")
+ax.set_ylabel("Nghìn đồng")
+fig.savefig("chi_tieu.png", dpi=120, bbox_inches="tight")</pre>
+<p><code>ax.plot(x, y)</code> vẽ đường, hợp với dữ liệu chạy theo thời gian. <code>ax.bar(x, y)</code> vẽ cột, hợp để so sánh các nhóm. Muốn 2 biểu đồ thì gọi <code>plt.subplots()</code> 2 lần.</p>
+<h4>2. Lấy dữ liệu từ kết quả groupby</h4>
+<pre>tb = df.groupby(df["ngay"].dt.month)["tien"].sum()
+tb.index     # các tháng   → trục x
+tb.values    # các giá trị → trục y</pre>
+<h4>3. Biểu đồ tốt trả lời được 3 câu</h4>
+<ul>
+<li>Tiêu đề có nói rõ <b>cái gì, ở đâu, khi nào</b> không?</li>
+<li>Hai trục có <b>tên và đơn vị</b> không?</li>
+<li>Người khác nhìn có hiểu mà <b>không cần bạn giải thích</b> không?</li>
+</ul>
+<p class="note warn">Gọi <code>fig.savefig(...)</code> <b>trước</b> <code>plt.show()</code>. Sau khi show, hình đã bị đóng nên ảnh lưu ra sẽ trắng. Bài hôm nay không cần show: lưu PNG rồi mở file xem.</p>
+
+<h3>Các bước</h3>
+<ol class="steps">
+<li>Tạo <code>bieu_do.py</code>. Đọc dữ liệu giống Ngày 3 (4 dòng đầu của lời giải Ngày 3).</li>
+<li>Vẽ đường nhiệt độ theo từng ngày, <code>figsize=(10, 4)</code>. Lưu thành <code>nhiet_do_theo_ngay.png</code>, mở file xem.</li>
+<li>Thêm tiêu đề, tên hai trục, có đơn vị °C.</li>
+<li>Vẽ cột nhiệt độ trung bình theo tháng, trục x hiện đủ 1 đến 12. Lưu thành <code>nhiet_do_theo_thang.png</code>.</li>
+<li>Trong README, chèn 2 ảnh và viết 3 câu nhận xét:
+<pre data-copy>![Nhiệt độ theo ngày](nhiet_do_theo_ngay.png)
+![Nhiệt độ theo tháng](nhiet_do_theo_thang.png)</pre></li>
+<li>Commit cả code và 2 file PNG:
+<pre data-copy>git add bieu_do.py README.md nhiet_do_theo_ngay.png nhiet_do_theo_thang.png</pre>
+<pre data-copy>git commit -m "Ngay 4: bieu do nhiet do"</pre></li>
+</ol>
+
+<h3>Gợi ý</h3>
+<details><summary>Gợi ý 1</summary><p>Biểu đồ đường: x là <code>df["ngay"]</code>, y là <code>df["nhiet_do"]</code>. Biểu đồ cột: x là <code>tb.index</code>, y là <code>tb.values</code>.</p></details>
+<details><summary>Gợi ý 2</summary><p>Muốn trục x hiện đủ 12 tháng: <code>ax.set_xticks(range(1, 13))</code>. Ngày trên trục x bị chồng chữ thì tăng <code>figsize</code> hoặc gọi <code>fig.autofmt_xdate()</code>.</p></details>
+<details><summary>Gợi ý 3 · khung code</summary>
+<pre>fig, ax = plt.subplots(figsize=(10, 4))
+ax.___(df["ngay"], df["nhiet_do"], linewidth=1)
+ax.set_title(___)
+ax.set_xlabel(___)
+ax.set_ylabel(___)
+fig.savefig("nhiet_do_theo_ngay.png", dpi=120, bbox_inches="tight")
+
+tb_thang = df.groupby(df["ngay"].dt.month)["nhiet_do"].mean()
+fig2, ax2 = plt.subplots(figsize=(8, 4))
+ax2.___(tb_thang.index, tb_thang.values)
+ax2.set_xticks(___)
+...</pre></details>
+
+<h3>Kiểm tra kết quả</h3>
+<ul>
+<li>Có 2 file PNG mở xem được, chữ tiếng Việt hiện đúng.</li>
+<li>Đường nhiệt độ chạm đáy khoảng <b>11,8 °C ngày 27/01</b> và đỉnh khoảng <b>28,8 °C ngày 07/05</b>.</li>
+<li>Cột cao nhất là tháng 5 (26,1 °C), thấp nhất là tháng 1 (16,8 °C).</li>
+</ul>
+
+<h3>Lỗi hay gặp</h3>
+<table><thead><tr><th>Bạn thấy</th><th>Nghĩa là / cách sửa</th></tr></thead><tbody>
+<tr><td>File PNG trắng trơn</td><td>Gọi <code>savefig</code> sau <code>plt.show()</code>. Đổi thứ tự hoặc bỏ show.</td></tr>
+<tr><td>Chạy xong không thấy cửa sổ biểu đồ nào</td><td>Bình thường, vì chỉ lưu file. Mở file PNG trong VS Code.</td></tr>
+<tr><td><code>ValueError: x and y must have same first dimension</code></td><td>x và y khác số phần tử, thường do lấy nhầm cột.</td></tr>
+<tr><td>Chữ ngày tháng trên trục x đè lên nhau</td><td><code>fig.autofmt_xdate()</code> hoặc <code>figsize</code> rộng hơn.</td></tr>
+</tbody></table>
+
+<h3>Lời giải</h3>
+<div class="solution">
+<pre>import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("dien_bien_2025.csv", skiprows=3)
+df.columns = ["ngay", "nhiet_do", "mua"]
+df["ngay"] = pd.to_datetime(df["ngay"])
+
+# Biểu đồ 1: nhiệt độ theo từng ngày
+fig, ax = plt.subplots(figsize=(10, 4))
+ax.plot(df["ngay"], df["nhiet_do"], linewidth=1)
+ax.set_title("Nhiệt độ trung bình ngày ở Điện Biên, 2025")
+ax.set_xlabel("Ngày")
+ax.set_ylabel("Nhiệt độ (°C)")
+fig.savefig("nhiet_do_theo_ngay.png", dpi=120, bbox_inches="tight")
+
+# Biểu đồ 2: trung bình theo tháng
+tb_thang = df.groupby(df["ngay"].dt.month)["nhiet_do"].mean()
+fig2, ax2 = plt.subplots(figsize=(8, 4))
+ax2.bar(tb_thang.index, tb_thang.values)
+ax2.set_xticks(range(1, 13))
+ax2.set_title("Nhiệt độ trung bình theo tháng ở Điện Biên, 2025")
+ax2.set_xlabel("Tháng")
+ax2.set_ylabel("Nhiệt độ (°C)")
+fig2.savefig("nhiet_do_theo_thang.png", dpi=120, bbox_inches="tight")
+print("Đã lưu 2 file PNG")</pre>
+</div>
+
+<h3>Tự kiểm tra</h3>
+<details><summary>Khi nào dùng biểu đồ đường, khi nào dùng cột?</summary><p>Đường: một đại lượng thay đổi liên tục theo thời gian. Cột: so sánh vài nhóm rời nhau (12 tháng, các loại chi tiêu).</p></details>
+<details><summary>Nhìn biểu đồ đường: mùa nào nhiệt độ dao động mạnh nhất?</summary><p>Mùa khô. Tháng 11 và tháng 3 dao động mạnh nhất (độ lệch chuẩn khoảng 3,3 °C). Tháng 7–9 rất ổn định (dưới 1 °C). Mùa mưa có mây che nên ngày nào cũng gần giống nhau. Câu này sẽ quan trọng ở Ngày 6–7: dự báo mùa khô khó hơn.</p></details>
+</article>
+
+<article data-lesson="5" data-title="Ngày 5 · Dữ liệu nhiều năm và làm sạch" data-task="Kiểm tra lỗi dữ liệu 2020–2025 và tìm năm nóng nhất">
+<p class="note"><b>Mục tiêu:</b> kiểm tra file 2020–2025 có ô trống, ngày trùng, ngày thiếu không, rồi tìm năm nóng nhất. <b>Học được:</b> làm sạch dữ liệu (data cleaning), bước mà người làm dữ liệu dành nhiều thời gian nhất.</p>
+
+<h3>Kiến thức cần</h3>
+<h4>1. Rác vào, rác ra</h4>
+<p>Model hay biểu đồ đẹp đến đâu mà dữ liệu sai thì kết quả cũng sai (“garbage in, garbage out”). Vì vậy luôn kiểm tra 3 thứ trước khi phân tích: <b>ô trống, dòng trùng, khoảng bị thiếu</b>.</p>
+<h4>2. Ba lệnh kiểm tra</h4>
+<pre>df = pd.DataFrame({
+    "ngay": ["2025-01-01", "2025-01-01", "2025-01-04"],
+    "tien": [50, 50, None],
+})
+df["ngay"] = pd.to_datetime(df["ngay"])
+
+df.isna().sum()              # số ô trống mỗi cột → tien: 1
+df["ngay"].duplicated().sum()  # số ngày bị lặp lại → 1
+
+du = pd.date_range("2025-01-01", "2025-01-04")   # mọi ngày lẽ ra phải có
+du.difference(df["ngay"])    # ngày bị thiếu → 2025-01-02, 2025-01-03</pre>
+<h4>3. Đếm và gom theo năm</h4>
+<pre>df.groupby(df["ngay"].dt.year).size()            # số dòng mỗi năm
+df.groupby(df["ngay"].dt.year)["tien"].mean()    # trung bình mỗi năm</pre>
+<p>Năm nhuận (2020, 2024) có 366 ngày, các năm khác có 365.</p>
+
+<h3>Các bước</h3>
+<ol class="steps">
+<li>Tạo <code>lam_sach.py</code>, đọc <code>dien_bien_2020_2025.csv</code> theo cách của Ngày 3. <code>df.shape</code> phải là <code>(2192, 3)</code>.</li>
+<li>Đếm ô trống của từng cột.</li>
+<li>Đếm số ngày bị trùng.</li>
+<li>Đếm số ngày của từng năm. Năm nào 366 ngày, vì sao?</li>
+<li>Tìm ngày bị thiếu bằng <code>date_range</code> và <code>difference</code>.</li>
+<li>Nhiệt độ trung bình từng năm (làm tròn 2 chữ số) và năm nóng nhất. Viết đoạn “Kiểm tra dữ liệu” trong README, ghi rõ tìm thấy gì (kể cả “không có lỗi” cũng là một kết quả). Commit.</li>
+</ol>
+
+<h3>Gợi ý</h3>
+<details><summary>Gợi ý 1</summary><p>Bắt đầu bằng <code>print(df.isna().sum())</code> rồi <code>print(df["ngay"].duplicated().sum())</code>. Nhớ <code>pd.to_datetime</code> trước khi làm gì với ngày.</p></details>
+<details><summary>Gợi ý 2</summary><p><code>pd.date_range("2020-01-01", "2025-12-31")</code> tạo đủ mọi ngày. <code>.difference(df["ngay"])</code> trả về những ngày có trong danh sách đủ mà không có trong dữ liệu. Năm nóng nhất: <code>.idxmax()</code>.</p></details>
+<details><summary>Gợi ý 3 · khung code</summary>
+<pre>print(df.isna().___())
+print("Ngày bị trùng:", df["ngay"].___().sum())
+print(df.groupby(df["ngay"].dt.___).size())
+
+tat_ca_ngay = pd.date_range(___, ___)
+thieu = tat_ca_ngay.difference(df["ngay"])
+print("Ngày bị thiếu:", len(thieu))
+
+tb_nam = df.groupby(df["ngay"].dt.year)["nhiet_do"].mean().round(2)
+print(tb_nam, tb_nam.___())</pre></details>
+
+<h3>Kiểm tra kết quả</h3>
+<pre>Ô trống: ngay 0, nhiet_do 0, mua 0
+Ngày bị trùng: 0
+Số ngày: 2020 366 · 2021 365 · 2022 365 · 2023 365 · 2024 366 · 2025 365
+Ngày bị thiếu: 0
+Trung bình năm:
+2020    23.43
+2021    23.06
+2022    22.76
+2023    24.04
+2024    24.10
+2025    22.96
+Năm nóng nhất: 2024</pre>
+
+<h3>Lỗi hay gặp</h3>
+<table><thead><tr><th>Bạn thấy</th><th>Nghĩa là / cách sửa</th></tr></thead><tbody>
+<tr><td><code>difference</code> trả về toàn bộ 2192 ngày</td><td>Cột ngày chưa qua <code>pd.to_datetime</code>, nên đang so chuỗi với ngày.</td></tr>
+<tr><td><code>df.shape</code> là (365, 3)</td><td>Đọc nhầm file 2025.</td></tr>
+<tr><td>Kết quả có năm 1970</td><td>Đổi kiểu ngày sai cột. Kiểm tra lại <code>df.columns</code>.</td></tr>
+</tbody></table>
+
+<h3>Lời giải</h3>
+<div class="solution">
+<pre>import pandas as pd
+
+df = pd.read_csv("dien_bien_2020_2025.csv", skiprows=3)
+df.columns = ["ngay", "nhiet_do", "mua"]
+df["ngay"] = pd.to_datetime(df["ngay"])
+
+print("Ô trống mỗi cột:")
+print(df.isna().sum())
+print("Ngày bị trùng:", df["ngay"].duplicated().sum())
+print("Số ngày mỗi năm:")
+print(df.groupby(df["ngay"].dt.year).size())
+
+tat_ca_ngay = pd.date_range("2020-01-01", "2025-12-31")
+thieu = tat_ca_ngay.difference(df["ngay"])
+print("Ngày bị thiếu:", len(thieu))
+
+tb_nam = df.groupby(df["ngay"].dt.year)["nhiet_do"].mean().round(2)
+print(tb_nam)
+print("Năm nóng nhất:", tb_nam.idxmax())</pre>
+</div>
+
+<h3>Tự kiểm tra</h3>
+<details><summary>Nếu cột nhiệt độ có vài ô trống, <code>.mean()</code> của pandas xử lý thế nào?</summary><p>Tự bỏ qua ô trống (NaN) rồi tính trên phần còn lại. Tiện, nhưng nếu thiếu dồn vào một mùa thì trung bình năm sẽ bị lệch mà không báo gì. Vì vậy phải kiểm tra trước.</p></details>
+<details><summary>2024 chỉ nóng hơn 2023 có 0,06 °C. Có nói được “2024 nóng hơn hẳn” không?</summary><p>Không. Chênh lệch quá nhỏ. Dữ liệu Open-Meteo là ước tính trên lưới ô vuông (reanalysis), không phải trạm đo ngay tại Điện Biên, nên sai số còn lớn hơn mức chênh này.</p></details>
+<details><summary>Dữ liệu sạch rồi thì sao vẫn phải ghi “không có lỗi” vào README?</summary><p>Để người đọc (và chính bạn sau này) biết là đã kiểm tra, và tin kết quả phía sau.</p></details>
+</article>
+
+<article data-lesson="6" data-title="Ngày 6 · Dự báo không cần ML" data-task="Dự báo nhiệt độ ngày mai = hôm nay và tự viết hàm MAE">
+<p class="note"><b>Mục tiêu:</b> dự báo kiểu đơn giản nhất (“ngày mai giống hôm nay”) rồi đo xem sai bao nhiêu. <b>Học được:</b> baseline và đánh giá (evaluation), hai khái niệm quan trọng nhất của ML.</p>
+
+<h3>Kiến thức cần</h3>
+<h4>1. Baseline</h4>
+<p>Trước khi làm model, phải có một <b>cách đoán thật đơn giản</b> để so sánh. Model ML chỉ có giá trị khi tốt hơn baseline. Rất nhiều model trông “xịn” nhưng thua cả cách đoán đơn giản nhất.</p>
+<h4>2. <code>shift</code>: đẩy cột xuống</h4>
+<pre>s = pd.Series([20, 22, 21])
+s.shift(1).tolist()    # [nan, 20.0, 22.0]  → mỗi dòng nhận giá trị của dòng trước</pre>
+<p>Dòng đầu không có “hôm qua” nên thành <code>NaN</code> (ô trống).</p>
+<h4>3. MAE: sai trung bình bao nhiêu</h4>
+<p>MAE (Mean Absolute Error) = trung bình của |thực tế − dự báo|. Ví dụ tính tay:</p>
+<table><thead><tr><th>Ngày</th><th>Thực tế</th><th>Dự báo</th><th>|Sai|</th></tr></thead><tbody>
+<tr><td>1</td><td>20</td><td>19</td><td>1</td></tr>
+<tr><td>2</td><td>22</td><td>22</td><td>0</td></tr>
+<tr><td>3</td><td>21</td><td>23</td><td>2</td></tr>
+</tbody></table>
+<p>MAE = (1 + 0 + 2) ÷ 3 = <b>1,0 °C</b>. Nghĩa là: trung bình mỗi ngày đoán lệch 1 độ. Lấy trị tuyệt đối để sai lên và sai xuống không triệt tiêu nhau.</p>
+<h4>4. <code>zip</code>, <code>abs</code> và lọc dòng</h4>
+<pre>for a, b in zip([1, 2, 3], [10, 20, 30]):
+    print(a, b)            # 1 10 / 2 20 / 3 30  → đi song song 2 danh sách
+
+abs(-2)                    # 2
+
+df[df["ngay"].dt.year == 2025]   # chỉ giữ các dòng của năm 2025</pre>
+
+<h3>Các bước</h3>
+<ol class="steps">
+<li>Trên giấy: tự tính lại MAE của ví dụ trên, không nhìn bảng.</li>
+<li>Tạo <code>baseline.py</code>. Viết hàm <code>mae(thuc_te, du_bao)</code> bằng vòng lặp <code>zip</code>, <b>không dùng thư viện</b>. Thử <code>mae([20, 22, 21], [19, 22, 23])</code>: phải ra <code>1.0</code>.</li>
+<li>Đọc file <b>2020–2025</b>. Tạo cột <code>du_bao</code> = nhiệt độ dịch xuống 1 dòng. In <code>df.head(3)</code> để nhìn tận mắt.</li>
+<li>Lọc ra các dòng năm 2025.</li>
+<li>Tính MAE của năm 2025, in 3 chữ số thập phân.</li>
+<li>Viết vào README: “Baseline (ngày mai = hôm nay): MAE = … °C, nghĩa là …”. Commit.</li>
+</ol>
+
+<h3>Gợi ý</h3>
+<details><summary>Gợi ý 1</summary><p>Trong hàm <code>mae</code>: một biến cộng dồn <code>abs(a - b)</code>, một biến đếm số cặp, cuối cùng chia.</p></details>
+<details><summary>Gợi ý 2</summary><p>Vì sao dùng file 2020–2025? Để ngày 01/01/2025 có “hôm qua” là 31/12/2024. Như vậy năm 2025 không có ô NaN nào. Cột dự báo: <code>df["nhiet_do"].shift(1)</code>.</p></details>
+<details><summary>Gợi ý 3 · khung code</summary>
+<pre>def mae(thuc_te, du_bao):
+    tong = 0
+    n = 0
+    for a, b in zip(thuc_te, du_bao):
+        tong += ___
+        n += 1
+    return ___
+
+print(mae([20, 22, 21], [19, 22, 23]))   # 1.0
+
+df["du_bao"] = df["nhiet_do"].___(1)
+nam_2025 = df[df["ngay"].dt.year == ___]
+print(f"MAE baseline 2025: {mae(nam_2025['nhiet_do'], nam_2025['du_bao']):.3f} °C")</pre></details>
+
+<h3>Kiểm tra kết quả</h3>
+<pre>1.0
+MAE baseline 2025: 0.927 °C</pre>
+<p>Đoán “ngày mai giống hôm nay” thì trung bình lệch khoảng <b>0,93 °C</b>. Ghi số này lại, ngày mai model phải thắng được nó.</p>
+
+<h3>Lỗi hay gặp</h3>
+<table><thead><tr><th>Bạn thấy</th><th>Nghĩa là / cách sửa</th></tr></thead><tbody>
+<tr><td>MAE ra <code>nan</code></td><td>Có ô NaN trong dự báo (dòng đầu tiên). Dùng file 2020–2025 rồi lọc 2025, hoặc bỏ dòng NaN.</td></tr>
+<tr><td><code>ZeroDivisionError: division by zero</code></td><td>Không có cặp nào, vì lọc ra bảng rỗng. Ví dụ so năm với chuỗi <code>"2025"</code> thay vì số <code>2025</code>.</td></tr>
+<tr><td><code>TypeError: bad operand type for abs(): 'str'</code></td><td>Đang trừ chuỗi. Kiểm tra lại cột nhiệt độ có phải số không (<code>df.dtypes</code>).</td></tr>
+</tbody></table>
+
+<h3>Lời giải</h3>
+<div class="solution">
+<pre>import pandas as pd
+
+df = pd.read_csv("dien_bien_2020_2025.csv", skiprows=3)
+df.columns = ["ngay", "nhiet_do", "mua"]
+df["ngay"] = pd.to_datetime(df["ngay"])
+
+# Dự báo: nhiệt độ hôm nay = nhiệt độ hôm qua
+df["du_bao"] = df["nhiet_do"].shift(1)
+
+
+def mae(thuc_te, du_bao):
+    """Trung bình của |thực tế - dự báo|, tự viết bằng vòng lặp."""
+    tong = 0
+    n = 0
+    for a, b in zip(thuc_te, du_bao):
+        tong += abs(a - b)
+        n += 1
+    return tong / n
+
+
+print(mae([20, 22, 21], [19, 22, 23]))
+nam_2025 = df[df["ngay"].dt.year == 2025]
+print(f"MAE baseline 2025: {mae(nam_2025['nhiet_do'], nam_2025['du_bao']):.3f} °C")</pre>
+</div>
+
+<h3>Tự kiểm tra</h3>
+<details><summary>Giải thích “MAE = 0,93 °C” cho một người không học máy</summary><p>Nếu mỗi ngày đoán “mai nóng y như hôm nay”, thì trung bình mỗi lần đoán lệch chưa tới 1 độ.</p></details>
+<details><summary>Vì sao một cách đoán ngây thơ như vậy lại khá chính xác?</summary><p>Nhiệt độ thay đổi chậm: hôm nay thường rất giống hôm qua (gọi là tự tương quan). Nhớ lại Ngày 4: mùa mưa gần như không đổi, nên đoán rất dễ.</p></details>
+<details><summary>Một model có MAE = 1,2 °C thì nên làm gì?</summary><p>Bỏ, hoặc tìm lỗi. Nó còn tệ hơn baseline, tức là kém hơn cả việc không làm gì.</p></details>
+</article>
+
+<article data-lesson="7" data-title="Ngày 7 · Model ML đầu tiên" data-task="Train Linear Regression, so MAE với baseline, đưa lên GitHub">
+<p class="note"><b>Mục tiêu:</b> train Linear Regression dự báo nhiệt độ hôm nay từ hôm qua và hôm kia, so với baseline của Ngày 6, rồi đưa cả project lên GitHub. <b>Học được:</b> feature/target, train/test, <code>fit</code>/<code>predict</code>, rò rỉ dữ liệu (data leakage).</p>
+
+<h3>Kiến thức cần</h3>
+<h4>1. Feature và target</h4>
+<p><b>Feature</b> (X) là thông tin đưa vào để đoán. <b>Target</b> (y) là thứ cần đoán. Hôm nay: X = nhiệt độ hôm qua, hôm kia. y = nhiệt độ hôm nay.</p>
+<h4>2. Linear Regression</h4>
+<p>Model tìm các số a, b, c sao cho <code>dự báo = a × hôm_qua + b × hôm_kia + c</code> sai ít nhất trên dữ liệu train. Ví dụ nhỏ:</p>
+<pre>from sklearn.linear_model import LinearRegression
+
+X = [[1], [2], [3], [4]]      # số bữa ăn ngoài (X phải là BẢNG: list các list)
+y = [50, 100, 150, 200]       # tiền, nghìn đồng
+m = LinearRegression()
+m.fit(X, y)                   # học từ dữ liệu
+print(m.coef_, m.intercept_)  # [50.]  ~0   → mỗi bữa thêm 50 nghìn
+print(m.predict([[5]]))       # [250.]</pre>
+<p>Với DataFrame, lấy X bằng <b>hai cặp ngoặc</b>: <code>df[["hom_qua", "hom_kia"]]</code> là bảng, còn <code>df["hom_qua"]</code> chỉ là một cột.</p>
+<h4>3. Train/test phải chia theo thời gian</h4>
+<p>Train bằng 2020–2024, test bằng 2025. Không chia ngẫu nhiên: nếu ngày test nằm xen giữa các ngày train, model gần như đã “nhìn thấy” đáp án từ hôm trước và hôm sau, kết quả sẽ đẹp giả. Đó gọi là <b>rò rỉ dữ liệu</b> (data leakage), lỗi phổ biến nhất khi làm ML với dữ liệu thời gian.</p>
+<h4>4. Bỏ dòng thiếu</h4>
+<pre>df = df.dropna()    # bỏ mọi dòng có ô NaN (ở đây là 2 dòng đầu, chưa có hôm qua/hôm kia)</pre>
+
+<h3>Các bước</h3>
+<ol class="steps">
+<li>Tạo <code>model.py</code>. Đọc file 2020–2025, tạo cột <code>hom_qua</code> (<code>shift(1)</code>) và <code>hom_kia</code> (<code>shift(2)</code>), rồi <code>dropna()</code>.</li>
+<li>Chia <code>train</code> (năm ≤ 2024) và <code>test</code> (năm 2025). In số dòng: phải ra 1825 và 365.</li>
+<li>Train <code>LinearRegression</code> với X = hai cột hom_qua, hom_kia, y = nhiet_do.</li>
+<li>Dự báo trên test. Tính MAE bằng <code>mean_absolute_error</code> của sklearn và bằng hàm <code>mae</code> tự viết ở Ngày 6. Hai số phải bằng nhau.</li>
+<li>So với baseline. In <code>coef_</code> và <code>intercept_</code>, viết 2 câu giải thích chúng nghĩa là gì.</li>
+<li>Đưa lên GitHub. Trên web, vào github.com/new, tạo repo <b>Private</b> tên <code>du-bao-dien-bien</code>, không tick README. Rồi chạy từng lệnh:
+<pre data-copy>git add model.py README.md</pre>
+<pre data-copy>git commit -m "Ngay 7: Linear Regression so voi baseline"</pre>
+<pre data-copy>git remote add origin https://github.com/tminhks/du-bao-dien-bien.git</pre>
+<pre data-copy>git branch -M main</pre>
+<pre data-copy>git push -u origin main</pre>
+README cuối cùng có bảng 2 dòng: Baseline MAE / Linear Regression MAE.</li>
+</ol>
+
+<h3>Gợi ý</h3>
+<details><summary>Gợi ý 1</summary><p>Lọc train: <code>df[df["ngay"].dt.year &lt;= 2024]</code>. Lọc test: <code>== 2025</code>. Danh sách cột: <code>cot = ["hom_qua", "hom_kia"]</code>, rồi dùng <code>train[cot]</code>.</p></details>
+<details><summary>Gợi ý 2</summary><p>Ba bước sklearn luôn giống nhau: tạo model → <code>model.fit(X_train, y_train)</code> → <code>model.predict(X_test)</code>. Baseline chính là cột <code>hom_qua</code> của tập test.</p></details>
+<details><summary>Gợi ý 3 · khung code</summary>
+<pre>from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error
+
+df["hom_qua"] = df["nhiet_do"].shift(___)
+df["hom_kia"] = df["nhiet_do"].shift(___)
+df = df.___()
+
+train = df[df["ngay"].dt.year &lt;= 2024]
+test = df[df["ngay"].dt.year == 2025]
+cot = ["hom_qua", "hom_kia"]
+
+model = LinearRegression()
+model.___(train[cot], train["nhiet_do"])
+du_bao = model.___(test[cot])
+
+print(mean_absolute_error(test["nhiet_do"], du_bao))
+print(mean_absolute_error(test["nhiet_do"], test[___]))   # baseline</pre></details>
+
+<h3>Kiểm tra kết quả</h3>
+<pre>Baseline (hôm nay = hôm qua): 0.927 °C
+Linear Regression:           0.865 °C
+Hệ số: [ 1.182 -0.249] Hệ số chặn: 1.574
+Số dòng train/test: 1825 365</pre>
+<p><b>Model chỉ tốt hơn baseline khoảng 0,06 °C (khoảng 7%).</b> Đây không phải thất bại mà là kết quả thật: nhiệt độ hôm qua đã chứa gần hết thông tin. Muốn tốt hơn nhiều thì phải thêm feature mới. Đó là việc của tuần sau.</p>
+
+<h3>Lỗi hay gặp</h3>
+<table><thead><tr><th>Bạn thấy</th><th>Nghĩa là / cách sửa</th></tr></thead><tbody>
+<tr><td><code>ValueError: Expected 2D array, got 1D array instead</code></td><td>X phải là bảng: <code>df[["hom_qua"]]</code> (2 cặp ngoặc), không phải <code>df["hom_qua"]</code>.</td></tr>
+<tr><td><code>ValueError: Input X contains NaN</code></td><td>Quên <code>dropna()</code>.</td></tr>
+<tr><td>MAE test thấp bất thường, dưới 0,5</td><td>Có thể lỡ đưa chính cột <code>nhiet_do</code> vào X, tức là cho model xem đáp án. Kiểm tra lại danh sách cột.</td></tr>
+<tr><td><code>remote: Repository not found</code></td><td>Sai link repo, hoặc chưa tạo repo trên GitHub.</td></tr>
+<tr><td><code>error: src refspec main does not match any</code></td><td>Chưa có commit nào, hoặc nhánh đang tên khác. Commit trước, rồi chạy <code>git branch -M main</code>.</td></tr>
+<tr><td><code>error: remote origin already exists</code></td><td>Đã thêm remote rồi. Bỏ qua lệnh đó, chạy tiếp <code>git push</code>.</td></tr>
+</tbody></table>
+
+<h3>Lời giải</h3>
+<div class="solution">
+<pre>import pandas as pd
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error
+
+df = pd.read_csv("dien_bien_2020_2025.csv", skiprows=3)
+df.columns = ["ngay", "nhiet_do", "mua"]
+df["ngay"] = pd.to_datetime(df["ngay"])
+
+df["hom_qua"] = df["nhiet_do"].shift(1)
+df["hom_kia"] = df["nhiet_do"].shift(2)
+df = df.dropna()  # 2 dòng đầu không có hôm qua/hôm kia
+
+train = df[df["ngay"].dt.year &lt;= 2024]
+test = df[df["ngay"].dt.year == 2025]
+cot = ["hom_qua", "hom_kia"]
+
+model = LinearRegression()
+model.fit(train[cot], train["nhiet_do"])
+du_bao = model.predict(test[cot])
+
+mae_model = mean_absolute_error(test["nhiet_do"], du_bao)
+mae_baseline = mean_absolute_error(test["nhiet_do"], test["hom_qua"])
+print(f"Baseline (hôm nay = hôm qua): {mae_baseline:.3f} °C")
+print(f"Linear Regression:           {mae_model:.3f} °C")
+print("Hệ số:", model.coef_.round(3), "Hệ số chặn:", round(model.intercept_, 3))
+print("Số dòng train/test:", len(train), len(test))</pre>
+</div>
+
+<h3>Tự kiểm tra</h3>
+<details><summary>Vì sao không chia train/test ngẫu nhiên?</summary><p>Vì ngày test sẽ nằm xen giữa các ngày train. Model được học từ cả hôm trước lẫn hôm sau của ngày cần đoán, tức là gián tiếp nhìn thấy tương lai. Kết quả đẹp nhưng không đúng khi dùng thật.</p></details>
+<details><summary>Hệ số 1,18 cho hôm qua và −0,25 cho hôm kia nói lên điều gì?</summary><p>Model dựa chủ yếu vào hôm qua, và thêm một chút “đà”: nếu hôm qua ấm hơn hôm kia thì hôm nay có xu hướng ấm thêm. Xấp xỉ: dự báo ≈ hôm qua + 0,25 × (hôm qua − hôm kia) + một phần nhỏ kéo về mức trung bình.</p></details>
+<details><summary>Nghĩ 3 feature có thể giúp model tốt hơn</summary><p>Ví dụ: tháng hoặc mùa (mùa khô dao động mạnh hơn), lượng mưa hôm qua, nhiệt độ trung bình 7 ngày gần nhất. Ghi vào sổ, mang ra ngày 31/12.</p></details>
+</article>
+
+<article data-lesson="8" data-title="Tra cứu nhanh" data-task="">
+<p class="note">Dùng trang này thay cho việc lên Google mỗi khi quên cú pháp.</p>
+
+<h3>Đọc thông báo lỗi trong 3 bước</h3>
+<pre>Traceback (most recent call last):
+  File "C:\...\nhiet_do.py", line 8, in &lt;module&gt;
+    nhiet = float(dong[1])
+                  ~~~~^^^
+IndexError: list index out of range</pre>
+<ol>
+<li><b>Đọc dòng cuối trước:</b> tên lỗi (<code>IndexError</code>) và mô tả (lấy vị trí không tồn tại trong list).</li>
+<li><b>Đọc dòng <code>File "...", line 8</code></b> gần cuối nhất mà là file của bạn: lỗi nằm ở dòng 8. Dấu <code>^^^</code> chỉ đúng chỗ.</li>
+<li><b>Thêm <code>print()</code> ngay trước dòng đó</b> để xem biến đang là gì: <code>print(i, dong)</code>. Thường bạn sẽ thấy ngay vấn đề.</li>
+</ol>
+
+<h3>Bảng lỗi thường gặp</h3>
+<table><thead><tr><th>Lỗi</th><th>Thường do</th></tr></thead><tbody>
+<tr><td><code>SyntaxError</code></td><td>Sai cú pháp: thiếu dấu <code>:</code>, thiếu ngoặc, thiếu dấu nháy.</td></tr>
+<tr><td><code>IndentationError</code></td><td>Thụt lề sai. Sau dòng có <code>:</code> phải thụt 4 dấu cách.</td></tr>
+<tr><td><code>NameError</code></td><td>Dùng biến hoặc hàm chưa tạo, hoặc gõ sai tên.</td></tr>
+<tr><td><code>TypeError</code></td><td>Sai kiểu: cộng chuỗi với số, hoặc dùng None (hàm quên return).</td></tr>
+<tr><td><code>ValueError</code></td><td>Đúng kiểu nhưng giá trị không hợp lệ: <code>float("abc")</code>.</td></tr>
+<tr><td><code>IndexError</code></td><td>Lấy vị trí không có trong list: <code>[][0]</code>.</td></tr>
+<tr><td><code>KeyError</code></td><td>Lấy key không có trong dict, hoặc tên cột không có trong DataFrame.</td></tr>
+<tr><td><code>FileNotFoundError</code></td><td>Sai tên file hoặc terminal không đứng trong thư mục chứa file.</td></tr>
+<tr><td><code>ModuleNotFoundError</code></td><td>Chưa cài thư viện, hoặc VS Code chọn sai bản Python.</td></tr>
+<tr><td><code>ZeroDivisionError</code></td><td>Chia cho 0, thường do danh sách rỗng.</td></tr>
+</tbody></table>
+
+<h3>Python cơ bản</h3>
+<pre># Kiểu dữ liệu
+x = 5            # int      y = 2.5       # float
+s = "abc"        # str      ok = True     # bool
+int("3"), float("2.5"), str(10)          # đổi kiểu
+
+# List
+a = [3, 1, 2]
+a.append(4)      # thêm vào cuối
+a[0], a[-1]      # phần tử đầu, phần tử cuối
+len(a), sum(a), max(a), sorted(a)
+
+# Dict
+d = {"a": 1}
+d["b"] = 2                 # thêm / sửa
+d.get("c", 0)              # lấy, không có thì 0
+for k, v in d.items():     # lặp qua key và value
+    print(k, v)
+
+# Vòng lặp và điều kiện
+for i in range(1, 4):      # 1, 2, 3
+    if i == 2:
+        continue           # bỏ qua lần này
+    elif i &gt; 5:
+        break              # thoát vòng lặp
+    else:
+        print(i)
+
+# Hàm
+def binh_phuong(x):
+    return x * x
+
+# In đẹp
+print(f"{3.14159:.2f}")    # 3.14</pre>
+
+<h3>pandas cơ bản</h3>
+<pre>import pandas as pd
+df = pd.read_csv("file.csv", skiprows=3)
+df.head(), df.shape, df.dtypes, df.columns
+df["cot"]                       # 1 cột (Series)
+df[["cot1", "cot2"]]            # nhiều cột (DataFrame)
+df[df["cot"] &gt; 20]              # lọc dòng theo điều kiện
+df["ngay"] = pd.to_datetime(df["ngay"])
+df["ngay"].dt.year / .dt.month / .dt.day
+df.groupby("nhom")["cot"].mean()    # .sum() .count() .max() .size()
+df["cot"].shift(1)              # dịch xuống 1 dòng
+df.isna().sum(), df.dropna()
+s.idxmax(), s.idxmin(), df.loc[i, "cot"]
+s.round(1)</pre>
+
+<h3>Terminal</h3>
+<table><tbody>
+<tr><td><code>dir</code></td><td>Xem file trong thư mục hiện tại</td></tr>
+<tr><td><code>cd ten_thu_muc</code> / <code>cd ..</code></td><td>Vào thư mục / lùi ra một cấp</td></tr>
+<tr><td><code>python ten_file.py</code></td><td>Chạy file Python</td></tr>
+<tr><td>Phím ↑</td><td>Gọi lại lệnh vừa gõ</td></tr>
+<tr><td><code>cls</code></td><td>Xóa màn hình terminal</td></tr>
+<tr><td>Ctrl+C</td><td>Dừng chương trình đang chạy</td></tr>
+</tbody></table>
+
+<h3>Git</h3>
+<table><tbody>
+<tr><td><code>git status</code></td><td>Xem file nào đã sửa, file nào chưa lưu</td></tr>
+<tr><td><code>git add ten_file</code></td><td>Chọn file để đưa vào lần lưu tới</td></tr>
+<tr><td><code>git commit -m "mô tả"</code></td><td>Lưu một mốc, kèm lời nhắn</td></tr>
+<tr><td><code>git log --oneline</code></td><td>Xem các mốc đã lưu</td></tr>
+<tr><td><code>git push</code></td><td>Đẩy các mốc lên GitHub</td></tr>
+</tbody></table>
+
+<h3>Tra Google cho hiệu quả</h3>
+<ul>
+<li>Tìm bằng tiếng Anh: <code>python</code> hoặc <code>pandas</code> + việc muốn làm, ví dụ “pandas group by month mean”.</li>
+<li>Lỗi thì dán nguyên dòng cuối, bỏ phần đường dẫn riêng trên máy bạn.</li>
+<li>Ưu tiên tài liệu chính thức (docs.python.org, pandas.pydata.org) và Stack Overflow. Xem năm của câu trả lời: quá cũ có thể đã lỗi thời.</li>
+<li>Tìm xong thì đóng tab. Đừng để một lần tra thành 30 phút lướt web.</li>
+</ul>
+</article>
+</template>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const paths={
+home:'M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z',
+book:'M12 6q-5-4-10-2v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15',
+chart:'M4 20V11h3v9z M11 20V4h3v16z M18 20v-12h3v12z',
+leaf:'M12 22v-8Q12 3 22 3q1 11-10 11Q11 6 2 7q0 9 10 9',
+moon:'M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z',
+sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+db:'M3 6a9 3.5 0 1 0 18 0A9 3.5 0 1 0 3 6v12a9 3.5 0 0 0 18 0V6 M3 12a9 3.5 0 0 0 18 0',
+cal:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M3 10h18M8 3v4m8-4v4',
+clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+flame:'M12 22C1 22 1 12 7 7q0 3 2 4Q13 6 11 2c6 3 10 9 9 14q-1 6-8 6Z',
+list:'M3 6l2 2 4-5M3 13l2 2 4-5M3 20l2 2 4-5M13 6h8m-8 7h8m-8 7h8',
+timer:'M21 13.5a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 1h6m-3 0v3M19 7l2-2M12 13.5l3-4',
+play:'M6 4q0-2 2-1l12 8q1.5 1 0 2L8 21q-2 1-2-1Z',
+stop:'M5 5h14v14H5z',pause:'M7 4v16M17 4v16',
+edit:'m4 16 13-13q1-1 2 0l2 2q1 1 0 2L8 20l-6 2Z M15 5l4 4',
+right:'M4 12h16m-6-6 6 6-6 6',down:'m6 9 6 6 6-6',
+lock:'M6 10h12q2 0 2 2v8H4v-8q0-2 2-2 M7 10V7a5 5 0 0 1 10 0v3M12 14v2',
+close:'M5 5l14 14M19 5 5 19',redo:'M21 4v6h-6M3 20v-6h6 M21 10A9 9 0 0 0 4 8M3 14a9 9 0 0 0 17 2',
+upload:'M3 16v5h18v-5 M12 16V3m-5 5 5-5 5 5',download:'M3 16v5h18v-5 M12 3v13m-5-5 5 5 5-5',
+history:'M3 5v6h6 M3 11a9 9 0 1 1 2 7 M12 7v6l4 2',
+ok:'M3 12l6 6L21 5',code:'m8 6-6 6 6 6M16 6l6 6-6 6',print:'M6 9V3h12v6 M6 18H3v-8h18v8h-3 M6 14h12v7H6z',plus:'M12 4v16M4 12h16',layers:'m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5'
+};
+const icon=n=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[n]+'"/></svg>';
+const title=(n,t)=>'<div class="title"><span class="tile">'+icon(n)+'</span><h2>'+t+'</h2></div>';
+// Phong cảnh được vẽ một lần bằng SVG, không tải tài nguyên ngoài.
+function scenery(){
+ let seed=2312;
+ const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ let svg=`<svg viewBox="0 0 1160 260" preserveAspectRatio="none" aria-hidden="true">
+ <defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#91c8f6"/><stop offset=".51" stop-color="#ffead0"/><stop offset=".8" stop-color="#ffcd9b"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ffe8bb"/><stop offset="1" stop-color="#ffebce" stop-opacity="0"/></radialGradient>
+ <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#c9e3e9"/><stop offset="1" stop-color="#72b3dd"/></linearGradient>
+ <linearGradient id="sunlight"><stop stop-color="#ffdda9" stop-opacity="0"/><stop offset=".5" stop-color="#ffe9c4"/><stop offset="1" stop-color="#ffdda9" stop-opacity="0"/></linearGradient>
+ <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff8db"/><stop offset="1" stop-color="#ffd490"/></linearGradient>
+ <path id="pine" d="M0 0L-3 14 -1 12 -5 21 -2 20 -7 29 -3 27 -9 38 -5 36 -12 47 -6 44 -14 56 -8 53 -16 66 -10 63 -18 76 -11 73 -21 86 -12 83 -22 94 -2 89 -2 100 2 100 2 89 21 93 12 83 20 86 10 72 18 75 9 62 16 66 7 52 14 56 6 44 11 47 4 35 9 38 3 27 7 29 2 19 5 21 1 11 3 14Z"/>
+ </defs><path fill="url(#sky)" d="M0 0h1160v260H0z"/><ellipse cx="856" cy="103" rx="264" ry="145" fill="url(#glow)"/><circle cx="856" cy="94" r="40" fill="url(#sun)"/>`;
+ for(let i=0;i<45;i++){
+  let x=450+rand()*740,y=18+rand()*98,w=18+rand()*142;
+  svg+='<path opacity=".28" fill="#fff8ef" d="M'+x+' '+y+'q'+w*.55+' -'+rand()*6+' '+w+' 0Z"/>';
+ }
+ function hill(pts,color,noise,trees=0,base=195){
+  let d='M'+pts[0][0]+' '+base, forest='';
+  for(let i=1;i<pts.length;i++){
+   let [a,b]=pts[i-1],[c,e]=pts[i];
+   for(let x=a;x<c;x+=2){
+    let y=b+(e-b)*(x-a)/(c-a)+noise*(rand()-.5+Math.sin(x*.38)*.35+Math.sin(x*.14)*.5);
+    d+='L'+x+' '+y.toFixed(1);
+    if(trees && rand()<.65){
+     let h=(.15+rand()*.9)*trees;
+     forest+='<use href="#pine" transform="translate('+x+' '+(y-h*.87).toFixed(1)+') scale('+(h/100).toFixed(3)+')"/>';
+    }
+   }
+  }
+  svg+='<g fill="'+color+'"><path d="'+d+'L'+pts.at(-1)[0]+' '+base+'Z"/>'+forest+'</g>';
+ }
+ hill([[250,100],[480,110],[568,82],[626,103],[688,69],[705,77],[727,70],[790,111],[820,105],[862,119],[922,92],[950,99],[1036,67],[1110,82],[1162,37]],'#aac4d9',4);
+ hill([[260,106],[532,76],[652,135],[721,103],[770,129],[809,125],[884,152],[921,131],[983,112],[1068,134],[1162,62]],'#81accd',3.2);
+ hill([[260,56],[460,68],[556,120],[606,109],[704,157],[762,148],[862,182],[914,171],[999,140],[1084,92],[1162,77]],'#558bb6',2.5,6);
+ hill([[292,95],[555,125],[622,157],[680,159],[798,191],[848,194]],'#396f9d',1.6,11);
+ hill([[872,194],[965,165],[1035,158],[1100,115],[1162,96]],'#306694',2,12);
+ svg+='<path fill="url(#lake)" d="M0 192H1160V260H0Z"/><path fill="url(#sunlight)" d="M746 192H948L990 260H726Z"/>';
+ for(let j=0;j<185;j++){
+  let x=500+rand()*620,y=192+rand()*68;
+  svg+='<path stroke="'+(rand()>.45?'#effaff':'#508db9')+'" stroke-opacity=".36" stroke-width=".8" d="M'+x+' '+y+'h'+(rand()*40+3)+'"/>';
+ }
+ for(let j=0;j<40;j++)svg+='<path stroke="#fff7d8" opacity=".9" stroke-width="1.4" d="M'+(814+rand()*54)+' '+(192+rand()*67)+'h'+(rand()*31+3)+'"/>';
+ hill([[320,84],[493,123],[552,161],[596,169],[708,202],[744,206]],'#25577e',1,24,207);
+ hill([[896,211],[965,197],[1008,180],[1074,151],[1162,133]],'#1b4b70',1.5,25,212);
+ hill([[302,135],[472,158],[552,197],[645,232],[694,260]],'#153e63',2,53,265);
+ hill([[918,262],[1000,233],[1052,223],[1108,188],[1162,170]],'#113651',2,55,264);
+ for(let [x,y,h] of [[1127,12,213],[1080,70,151],[1054,108,130],[1019,159,91],[1158,32,180],[552,92,143],[596,149,93],[631,181,65]]){
+ svg+='<use href="#pine" fill="#102f4e" transform="translate('+x+' '+y+') scale('+(h/100)+')"/>';
+ }
+ for(let [x,y,s] of [[753,43,1],[776,57,.73],[730,55,.58],[938,38,.7],[950,29,.45]])
+ svg+='<path d="M-10-3Q-4-3 0 2Q3-3 10-4" transform="translate('+x+' '+y+') scale('+s+')" stroke="#27496a" stroke-width="1.9" stroke-linecap="round" fill="none"/>';
+ return svg+'<g fill="#153852" transform="translate(800 215)"><path d="M-21 0Q-4 3 21 0L14 4H-12Z M0 2l2-10 5 1 2 9Z"/><circle cx="4" cy="-10" r="2.6"/><path d="M10-5l-20 11" stroke="#143953" stroke-width="1.2"/></g></svg>';
+}
+const mountains=scenery();
+const checks=['Không dùng mạng xã hội','Không chơi game','Chỉ dùng AI cho việc công ty','Không dùng điện thoại 1 giờ đầu và cuối ngày','Để điện thoại ngoài phòng ngủ','Vận động hoặc đi bộ','Ngủ đủ giấc'];
+const moods=['Mệt','Đói','Căng thẳng','Bực'];
+const ruleTitles=['Cắt','Được giữ','AI','Nhạc','Tin nhắn'];
+const rules=['Mạng xã hội, game, video ngắn, lướt web vô mục đích và dùng AI để chat chơi.','Gọi điện, tin nhắn công việc, bản đồ và ngân hàng.','Chỉ dùng cho việc công ty, tối đa 15 phút/ngày.','Chơi nhạc cụ thoải mái. Làm nhạc bằng phần mềm offline, không lướt YouTube hoặc tìm sample trên mạng. Nghe trọn album hoặc playlist có chủ đích, không chuyển bài liên tục, không bật nhạc 24/7.','Chỉ mở Messenger 2 lần mỗi ngày, lúc 11:00 và 21:00. Ngoài hai mốc này không mở.'];
+const alternatives=['Đi bộ một vòng','Chơi nhạc cụ','Chăm cây hoặc làm vườn','Đọc sách giấy','Tập thể dục nhẹ','Uống một cốc nước','Dọn bàn làm việc','Nói chuyện với người nhà'];
+const dates=['T5','T6','T7','CN','T2','T3','T4'];
+const tabs=['Hôm nay','Học','Luật','Tổng kết','Sau detox'];
+// Ngày bắt đầu detox (tháng 12/2026). Đổi ngày chỉ cần sửa D0.
+const D0=24,RANGE=D0+' – '+(D0+6)+'/12/2026',AFTER=(D0+7)+'/12';
+const begin=+new Date(2026,11,D0),end=+new Date(2026,11,D0+7);
+const dateIndex=(t=Date.now())=>{let d=new Date(t);return (Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,D0))/86400000};
+const clamp=i=>Math.min(6,Math.max(0,i));
+const pad=n=>String(n).padStart(2,'0');
+const hour=t=>pad(new Date(t).getHours())+':'+pad(new Date(t).getMinutes());
+const escapeText=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n==null?'—':String(Math.round(n*100)/100).replace('.',',');
+const blankMorning=()=>({tasks:[],ifThen:{if:'',then:''},practice:''});
+const blankReview=()=>({status:null,blocker:'',lesson:''});
+const day=()=>({checks:checks.map(()=>false),sleep:null,focus:[],urges:[],slips:[],rating:null,words:null,moods:[],most:'',note:'',morning:blankMorning(),review:blankReview()});
+const week=()=>Array.from({length:7},day);
+const fresh=()=>({version:4,learn:{},dark:false,name:'',rules:[...rules],ideas:alternatives.join('\n'),days:week(),trial:week(),timer:null,urge:null,minutes:25,custom:false,task:'',nextTasks:[],plan:['Mạng xã hội','Game','Video ngắn','Lướt web giải trí','Chat với AI'].map(name=>({name,use:false,limit:''})),habits:[]});
+// Giữ nguyên key cũ: đổi key là mất dữ liệu đã lưu. Phiên bản nằm trong field version.
+const key='Detox7.2026.minh.v1';
+// Nâng bản lưu cũ lên bản mới nhất, từng bước một. Giữ mọi field cũ, chỉ thêm field mới.
+// v1 → v2: thêm kế hoạch sáng, nhìn lại tối, tên, việc ngày 30/12.
+// v2 → v3: thêm luật thứ 5 "Tin nhắn" (4 luật cũ giữ nguyên chữ người dùng đã sửa).
+// v3 → v4: thêm learn = tiến độ tab Học (bước đã tick, lời giải đã mở).
+function migrate(d){
+ if(!d||typeof d!=='object')return d;
+ if(d.version===1){
+  const up=x=>x&&typeof x==='object'&&!Array.isArray(x)?{...x,morning:x.morning??blankMorning(),review:x.review??blankReview()}:x;
+  d={...d,version:2,name:typeof d.name==='string'?d.name:'Minh',nextTasks:Array.isArray(d.nextTasks)?d.nextTasks:[],
+   days:Array.isArray(d.days)?d.days.map(up):d.days,trial:Array.isArray(d.trial)?d.trial.map(up):d.trial};
+ }
+ if(d.version===2&&Array.isArray(d.rules)&&d.rules.length===4)d={...d,version:3,rules:[...d.rules,rules[4]]};
+ if(d.version===3)d={...d,version:4,learn:d.learn&&typeof d.learn==='object'&&!Array.isArray(d.learn)?d.learn:{}};
+ return d;
+}
+const string=x=>typeof x==='string',bool=x=>typeof x==='boolean',number=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;
+const list=(v,test,len)=>Array.isArray(v)&&(len===undefined||v.length===len)&&v.every(test);
+const idx=x=>Number.isInteger(x)&&number(x,0,6);
+const stamp=x=>number(x,1,8640000000000000);
+const mins=x=>Number.isInteger(x)&&number(x,1,720);
+const taskOK=t=>t&&string(t.text)&&string(t.time)&&bool(t.done);
+const tasksOK=v=>Array.isArray(v)&&v.length<=3&&v.every(taskOK);
+// learn: {"<bài>.<bước>": true, "<bài>.open": true}. Bài 0–8.
+const learnOK=v=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length<=400&&Object.entries(v).every(([k,x])=>/^[0-8]\.(\d{1,2}|open)$/.test(k)&&bool(x));
+// Kiểm tra toàn bộ cấu trúc trước khi cho phép thay thế bản lưu. Bản cũ (v1–v3) phải qua migrate() trước.
+function valid(d){
+ function record(r){return r&&stamp(r.at)&&string(r.text)}
+ function validDay(x){
+ let m=x&&x.morning,r=x&&x.review;
+ return x&&list(x.checks,bool,7)&&(x.sleep===null||number(x.sleep,0,24))&&list(x.focus,r=>record(r)&&mins(r.minutes))&&list(x.urges,r=>record(r)&&string(r.idea))&&list(x.slips,record)&&
+ (x.rating===null||Number.isInteger(x.rating)&&number(x.rating,1,10))&&(x.words===null||Number.isInteger(x.words)&&number(x.words,0,9999))&&list(x.moods,m=>moods.includes(m))&&string(x.most)&&string(x.note)&&
+ m&&tasksOK(m.tasks)&&m.ifThen&&string(m.ifThen.if)&&string(m.ifThen.then)&&string(m.practice)&&
+ r&&(r.status===null||['yes','partial','no'].includes(r.status))&&string(r.blocker)&&string(r.lesson);
+ }
+ if(!d||d.version!==4||!learnOK(d.learn)||!string(d.name)||d.name.length>60||!tasksOK(d.nextTasks)||("planReady" in d&&!bool(d.planReady))||("started" in d&&!bool(d.started))||!bool(d.dark)||!list(d.days,validDay,7)||!list(d.trial,validDay,7)||!list(d.rules,string,5)||!string(d.ideas)||!mins(d.minutes)||!bool(d.custom)||!string(d.task)||!list(d.plan,p=>p&&string(p.name)&&string(p.limit)&&bool(p.use))||!list(d.habits,h=>h&&string(h.name)&&bool(h.keep)))return false;
+ let t=d.timer,u=d.urge;
+ return (t===null||t&&idx(t.i)&&bool(t.trial)&&mins(t.minutes)&&string(t.task)&&number(t.left,1,t.minutes*60000)&&(t.until===null||stamp(t.until)))&&
+ (u===null||u&&idx(u.i)&&bool(u.trial)&&stamp(u.at)&&stamp(u.until)&&(u.trial?d.trial:d.days)[u.i].urges.some(r=>r.at===u.at));
+}
+let data=fresh(),raw=null,broken=false,storageOK=true;
+function fault(msg){$('#fault').textContent=msg;$('#fault').hidden=!msg}
+try{raw=localStorage.getItem(key);if(raw!==null){
+ let parsed=JSON.parse(raw);
+ // Giữ một bản gốc (v1–v3) trước khi nâng cấp, phòng khi cần quay lại.
+ let bk=key+'.v'+parsed?.version+'-backup';
+ if([1,2,3].includes(parsed?.version))try{if(localStorage.getItem(bk)===null)localStorage.setItem(bk,raw)}catch{}
+ parsed=migrate(parsed);if(!valid(parsed))throw Error();data=parsed}}
+catch(e){if(raw!==null){broken=true;fault('Bản lưu bị lỗi. Hãy xuất bản gốc trong Dữ liệu rồi nhập bản sao hợp lệ.')}else storageOK=false}
+function save(){
+ if(broken)return;
+ try{let next=JSON.stringify(data);localStorage.setItem(key,next);raw=next;storageOK=true;fault('')}
+ catch(e){storageOK=false;fault('Không thể lưu trên trình duyệt này. Hãy xuất JSON trước khi đóng trang.')}
+ $('#footer').innerHTML=storageOK?icon('lock')+'Tự động lưu trên trình duyệt này · Hoạt động ngoại tuyến':'Chỉ lưu tạm trong phiên này';
+}
+let today=dateIndex(),selected=clamp(today),page=0,toastId,modalKind='',audioCtx;
+const demo=()=>today<0;
+const days=()=>demo()?data.trial:data.days;
+const chosen=()=>days()[selected];
+const editable=()=>demo()||selected<=today;
+const live=()=>demo()||selected===today;
+const good=d=>d.checks.every(Boolean)&&!d.slips.length;
+// Ngày thực tế (dùng cho đồng hồ). Khi dùng thử, ngày đang chọn đóng vai hôm nay.
+const todayDay=()=>days()[demo()?selected:clamp(today)];
+const filled=a=>a.filter(t=>t.text.trim());
+const slot=(a,i)=>{while(a.length<=i)a.push({text:'',time:'',done:false});return a[i]};
+const who=()=>data.name.trim();
+// Nơi ghi "Việc chính ngày mai" của ngày đang chọn. Ngày cuối lưu sang trang Sau detox.
+function tomorrow(){
+ if(selected<6)return {tasks:days()[selected+1].morning.tasks,label:'Việc chính ngày mai · '+(selected+D0+1)+'/12',hint:'Tự điền vào Kế hoạch sáng của ngày mai.'};
+ if(!demo())return {tasks:data.nextTasks,label:'Việc chính ngày '+AFTER,hint:'Lưu sang trang Sau detox.'};
+ return null;
+}
+function tickText(d){let r=filled(d.morning.tasks);return r.length?r.filter(t=>t.done).length+' / '+r.length+' xong':'Chưa có việc'}
+function streak(){
+ let i=demo()?selected:clamp(today),n=0;
+ if((demo()||today===i)&&!good(days()[i])&&!days()[i].slips.length)i--;
+ while(i>=0&&good(days()[i--]))n++;return n;
+}
+function notify(text){clearTimeout(toastId);$('#toast').textContent=text;$('#toast').hidden=false;toastId=setTimeout(()=>$('#toast').hidden=true,4200)}
+function closeModal(){if($('#modal').open)$('#modal').close();modalKind=''}
+function modal(kind,name,html){
+ closeModal();modalKind=kind;
+ $('#modal').innerHTML='<div class="row"><h2 id="dialogTitle">'+name+'</h2><button class="icon" aria-label="Đóng" data-a="close">'+icon('close')+'</button></div><div class="stack">'+html+'</div>';
+ $('#modal').showModal();
+}
+$('#modal').addEventListener('cancel',()=>{modalKind=''});
+$('#modal').addEventListener('click',e=>{if(e.target===$('#modal')){let b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeModal()}});
+function theme(){
+ document.documentElement.toggleAttribute('data-dark',data.dark);
+ $('#theme').innerHTML=icon(data.dark?'sun':'moon');
+ $('#theme').title=data.dark?'Chế độ sáng':'Chế độ tối';$('#theme').setAttribute('aria-label',$('#theme').title);
+}
+$('#theme').onclick=()=>{data.dark=!data.dark;theme();save()};
+$('#data').innerHTML=icon('db')+'Dữ liệu'+icon('down');
+function render(){
+ theme();
+ $('nav').innerHTML=tabs.map((t,i)=>`<button data-page="${i}" class="${page===i?'on':''}" ${page===i?'aria-current="page"':''}>${icon(['home','code','book','chart','leaf'][i])}${t}</button>`).join('');
+ document.title='Detox 7 · '+tabs[page];
+ $('#main').innerHTML=[dashboard,learnPage,rulePage,summary,after][page]();
+ paintTime();
+}
+function hero(){
+ return `<section class="hero"><div class="art">${mountains}</div><div class="veil"></div>
+ <div class="heroText"><div class="flex kicker">${icon('cal')}${RANGE} &nbsp; · &nbsp; DOPAMINE DETOX${demo()?'<span class="trial">Dùng thử</span>':''}</div>
+ <h1>${demo()?'Sẵn sàng'+(who()?', '+escapeText(who()):'')+'!':today>6?'Đã kết thúc 7 ngày':'Ngày '+(today+1)+' <span>/ 7</span>'}</h1>
+ <div class="meta"><div>${icon('clock')}<span id="remaining"></span></div><div>${icon('flame')}<span id="streak">${streak()} ngày liên tiếp</span></div></div>
+ <div class="days" aria-label="Chọn ngày">${dates.map((name,i)=>`<button data-day="${i}" aria-pressed="${i===selected}" class="${i===selected?'picked ':''}${good(days()[i])?'done':''}" title="Ngày ${i+1}/7 · ${i+D0}/12">${name}<b>${i+D0}</b></button>`).join('')}</div></div></section>`;
+}
+// Kế hoạch sáng: tối đa 3 việc chính, một câu Nếu… thì…, một điều tập.
+function morningCard(){
+ let d=chosen(),m=d.morning,ro=editable()?'':'disabled';
+ const hints=['Việc cụ thể, làm xong được. VD: Viết xong phần 2 báo cáo','Việc 2 (không bắt buộc)','Việc 3 (không bắt buộc)'];
+ return `<section class="card morning"><div class="row">${title('sun','Kế hoạch sáng · 2 phút')}<span class="tag" id="mcount">${tickText(d)}</span></div>
+ <div class="notesGrid"><div><b>Việc chính</b><p class="sub small hint">Ghi việc làm xong được, kèm khung giờ. Tick khi xong.</p>
+ ${[0,1,2].map(i=>{let t=m.tasks[i]||{text:'',time:'',done:false};return `<div class="mtask"><input type="checkbox" id="mdone${i}" data-mdone="${i}" aria-label="Xong việc ${i+1}" ${t.done?'checked':''} ${ro||!t.text.trim()?'disabled':''}><input id="mtext${i}" data-mtext="${i}" aria-label="Việc chính ${i+1}" maxlength="120" value="${escapeText(t.text)}" placeholder="${hints[i]}" ${ro}><input id="mtime${i}" data-mtime="${i}" aria-label="Khung giờ việc ${i+1}" maxlength="20" value="${escapeText(t.time)}" placeholder="${i?'Giờ':'9:00–9:45'}" ${ro}></div>`}).join('')}
+ </div><div class="stack"><div><b>Nếu… thì…</b><p class="sub small hint">Cho cám dỗ lớn nhất hôm nay.</p>
+ <div class="ifthen"><span>Nếu</span><input id="ifThenIf" aria-label="Nếu" maxlength="120" value="${escapeText(m.ifThen.if)}" placeholder="muốn mở Facebook" ${ro}><span>thì</span><input id="ifThenThen" aria-label="thì" maxlength="120" value="${escapeText(m.ifThen.then)}" placeholder="đứng dậy đi bộ 5 phút" ${ro}></div></div>
+ <label class="field">Điều tập hôm nay<input id="practice" maxlength="120" value="${escapeText(m.practice)}" placeholder="VD: Dừng 2 giây trước khi trả lời lúc bực" ${ro}></label></div></div></section>`;
+}
+function quickHTML(){
+ return todayDay().morning.tasks.map((t,i)=>[t,i]).filter(([t])=>t.text.trim()&&!t.done).map(([t,i])=>`<button type="button" data-pick="${i}" title="${escapeText(t.text.trim())}">${escapeText(t.text.trim())}${t.time.trim()?' · '+escapeText(t.time.trim()):''}</button>`).join('');
+}
+function morningSync(){
+ let d=chosen();if($('#mcount'))$('#mcount').textContent=tickText(d);
+ if($('#tickNote'))$('#tickNote').textContent=filled(d.morning.tasks).length?' · đã tick '+tickText(d):'';
+ if($('#quick'))$('#quick').innerHTML=quickHTML();
+}
+// Trang hằng ngày và nhật ký của ngày được chọn.
+function dashboard(){
+ let d=chosen(),n=d.checks.filter(Boolean).length,ro=editable()?'':'disabled';
+ return hero()+morningCard()+`<div class="cols"><section class="card">
+ <div class="row">${title('list','Việc hằng ngày')}<span class="tag" id="count">${n} / 7</span></div>
+ <div class="progress"><i id="bar" style="width:${100*n/7}%"></i></div>
+ ${checks.map((t,i)=>`<label class="check"><input type="checkbox" data-check="${i}" ${d.checks[i]?'checked':''} ${ro}>${t}</label>`).join('')}
+ <label class="row sleep"><span class="flex">${icon('moon')}Ngủ đêm qua</span><span class="flex"><input id="sleep" type="number" min="0" max="24" step="any" placeholder="–" value="${d.sleep??''}" ${ro}>giờ</span></label>
+ <div class="caption">${demo()?'Dùng thử · Ngày '+(selected+1)+'/7. Dữ liệu thử được tính riêng.':!editable()?'Ngày này chưa bắt đầu.':selected!==today?'Đang xem lại ngày '+(selected+D0)+'/12.':'Tích đủ 7 mục và không phạm luật để nối chuỗi.'}</div>
+ </section><div class="stack">
+ <section class="card"><div class="row">${title('timer','Tập trung')}<span class="tag">${icon('layers')}${d.focus.length} khối</span></div>
+ ${live()||data.timer?timerHTML():`<p class="empty">${!editable()?'Chưa đến ngày này.':'Tổng thời gian tập trung · '+d.focus.reduce((s,x)=>s+x.minutes,0)+' phút'}</p>`}
+ </section>
+ ${live()||data.urge?`<button class="urge" data-a="urge"><svg class="wave" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#1ba897" opacity=".14"/><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">${[20,28,36].map(y=>'<path d="M12 '+y+'q4-5 10 0t11 0t11 0"/>').join('')}</g></svg><div><strong>${data.urge?'Đang chờ · <span id="miniUrge" style="display:inline;font:inherit"></span>':'Đang thèm'}</strong><span>${data.urge?'Xem hoạt động thay thế':'Thử một hoạt động khác trong 10 phút'}</span></div>${icon('right')}</button>`:''}
+ <section class="card"><div class="row">${title('history','Hoạt động')}<button class="textBtn" data-a="history">Chi tiết ${icon('right')}</button></div>
+ <p class="caption">${d.urges.length} lần thèm &nbsp; · &nbsp; ${d.slips.length} lần phạm luật &nbsp; · &nbsp; ${d.focus.reduce((s,x)=>s+x.minutes,0)} phút tập trung</p></section>
+ </div></div>
+ <section class="card notes"><div class="row">${title('book','Nhật ký tối · 5 phút')}<button class="warning" data-a="slip" ${ro}>${icon('redo')}Lỡ phạm luật</button></div>
+ ${reviewHTML(d,ro)}
+ <div class="notesGrid"><div class="stack"><div><b>Điểm tập trung</b><div class="score">${Array.from({length:10},(_,i)=>`<button data-score="${i+1}" aria-pressed="${d.rating===i+1}" class="${d.rating===i+1?'on':''}" ${ro}>${i+1}</button>`).join('')}</div></div>
+ <label class="field">Số lần lỡ lời<input type="number" id="words" min="0" max="9999" step="1" value="${d.words??''}" placeholder="Chưa ghi" ${ro}></label>
+ <div><b>Lúc lỡ lời, mình thấy thế nào?</b><div class="pills">${moods.map((m,i)=>`<button data-mood="${i}" aria-pressed="${d.moods.includes(m)}" class="${d.moods.includes(m)?'on':''}" ${ro}>${m}</button>`).join('')}</div></div>
+ </div><div class="stack"><label class="field">Thèm gì nhất?<input id="most" value="${escapeText(d.most)}" placeholder="Điều gì khiến mình muốn quay lại?" ${ro}></label>
+ <label class="field">Ghi chú<textarea id="note" rows="5" placeholder="Hôm nay có điều gì đáng nhớ?" ${ro}>${escapeText(d.note)}</textarea></label></div></div></section>`;
+}
+// Nhìn lại cuối ngày. Ô "Việc chính ngày mai" ghi thẳng vào Kế hoạch sáng của ngày sau.
+function reviewHTML(d,ro){
+ let r=d.review,tm=tomorrow(),n=filled(d.morning.tasks).length;
+ return `<div class="notesGrid"><div class="stack"><div><b>Xong việc chính chưa?</b><small id="tickNote">${n?' · đã tick '+tickText(d):''}</small>
+ <div class="pills">${[['yes','Có'],['partial','Một phần'],['no','Chưa']].map(([v,t])=>`<button data-review="${v}" aria-pressed="${r.status===v}" class="${r.status===v?'on':''}" ${ro}>${t}</button>`).join('')}</div></div>
+ <label class="field" id="blockerBox" ${r.status==='partial'||r.status==='no'?'':'hidden'}>Vướng ở đâu?<input id="blocker" maxlength="200" value="${escapeText(r.blocker)}" placeholder="VD: việc lớn hơn dự tính, bị gián đoạn" ${ro}></label>
+ <label class="field">1 điều rút ra hôm nay<input id="lesson" maxlength="200" value="${escapeText(r.lesson)}" placeholder="VD: Làm việc khó trước 10 giờ thì dễ vào hơn" ${ro}></label></div>
+ <div>${tm?`<b>${tm.label}</b><p class="sub small hint">${tm.hint}</p><div class="next">${[0,1,2].map(i=>`<input id="next${i}" data-next="${i}" aria-label="Việc chính ${i+1} của ngày sau" maxlength="120" value="${escapeText(tm.tasks[i]?.text??'')}" placeholder="${i?'Việc '+(i+1)+' (không bắt buộc)':'Việc cụ thể đầu tiên'}" ${ro}>`).join('')}</div>`
+ :`<b>Việc chính ngày mai</b><p class="sub small hint">Ngày cuối của bản dùng thử, không có ngày mai.</p>`}</div></div>`;
+}
+function timerHTML(){
+ let t=data.timer,locked=t?'disabled':'';
+ return `${!live()?'<p class="caption">Đồng hồ đang chạy cho ngày thực tế.</p>':''}
+ <div class="segment">${[25,45,0].map(v=>`<button data-min="${v}" class="${v===0?data.custom?'on':'':!data.custom&&data.minutes===v?'on':''}" ${locked}>${v?v+' phút':'Tùy chỉnh'}</button>`).join('')}</div>
+ ${data.custom?`<label id="customBox" class="field">Số phút (1–720)<input type="number" min="1" max="720" step="1" id="duration" value="${data.minutes}" ${locked}></label>`:''}
+ <label class="task" style="margin-bottom:10px">${icon('edit')}<input id="task" aria-label="Tên việc" placeholder="Bạn đang làm gì?" value="${escapeText(data.task)}"></label>
+ <div id="quick" class="pills quick" aria-label="Chọn nhanh việc chính">${quickHTML()}</div>
+ <div id="clock" class="${t?.until?'running':''}" role="timer"></div>
+ <div class="controls"><button data-a="go" class="primary">${icon(t?.until?'pause':'play')}${t?t.until?'Tạm dừng':'Tiếp tục':'Bắt đầu'}</button><button class="ghost" data-a="stop" ${locked?'':'disabled'}>${icon('stop')}Dừng</button></div>`;
+}
+function heading(h,p){return '<div class="lead"><h1>'+h+'</h1><p class="sub">'+p+'</p></div>'}
+// Tab Học: nội dung bài nằm trong <template id="lessons">, tiến độ lưu ở data.learn.
+const LOCK=15;
+const lessonNames=['Chuẩn bị',...[0,1,2,3,4,5,6].map(i=>(D0+i)+'/12'),'Tra cứu'];
+let lesson=null;
+const lessonEl=i=>$('#lessons').content.querySelector('[data-lesson="'+i+'"]');
+const stepTotal=i=>lessonEl(i).querySelectorAll('ol.steps>li').length;
+const stepsDone=i=>Array.from({length:stepTotal(i)},(_,s)=>!!data.learn[i+'.'+s]).filter(Boolean).length;
+// Phút tập trung hôm nay: khối đã xong cộng khối đang chạy. Sau kỳ detox thì không khóa.
+function focusToday(){
+ if(!demo()&&today>6)return Infinity;
+ let m=todayDay().focus.reduce((s,x)=>s+x.minutes,0),t=data.timer;
+ if(t&&t.trial===demo()&&t.i===(demo()?selected:today))m+=(t.minutes*60000-(t.until?Math.max(0,t.until-Date.now()):t.left))/60000;
+ return m;
+}
+function learnPage(){
+ if(lesson===null)lesson=demo()?0:today>6?7:today+1;
+ let src=lessonEl(lesson),art=src.cloneNode(true),total=stepTotal(lesson),done=stepsDone(lesson),task=src.dataset.task;
+ art.querySelectorAll('ol.steps>li').forEach((li,s)=>{
+  let box=document.createElement('input'),wrap=document.createElement('div');
+  box.type='checkbox';box.dataset.lstep=s;box.setAttribute('aria-label','Xong bước '+(s+1));if(data.learn[lesson+'.'+s])box.setAttribute('checked','');
+  wrap.append(...li.childNodes);li.append(box,wrap);
+ });
+ art.querySelectorAll('pre[data-copy]').forEach(p=>p.insertAdjacentHTML('afterend','<button class="textBtn copy" data-a="copy">Sao chép</button>'));
+ let sol=art.querySelector('.solution');
+ if(sol&&!data.learn[lesson+'.open'])sol.innerHTML=`<div class="lockBox"><b class="flex">${icon('lock')}Lời giải đang khóa</b>
+  <p class="sub">Mở khi đồng hồ Tập trung hôm nay đạt ${LOCK} phút (tính cả khối đang chạy). Thử hết 3 gợi ý trước đã.</p>
+  <div class="progress"><i id="lockBar"></i></div><p class="small sub" id="lockInfo"></p><button class="ghost" id="revealBtn" data-a="reveal" disabled>${icon('lock')}Mở lời giải</button></div>`;
+ let canPlan=task&&(demo()||today>=0&&today<=6);
+ return heading('Học code · không AI','Mỗi ngày một bài 45 phút. Tự gõ, tự đọc lỗi. Kẹt quá 15 phút thì ghi câu hỏi vào sổ.')+
+ `<div class="lessonNav" role="tablist" aria-label="Chọn bài">${lessonNames.map((n,i)=>{let t=stepTotal(i),ok=t&&stepsDone(i)===t;return `<button data-lesson="${i}" class="${i===lesson?'on':''}${ok?' done':''}" aria-pressed="${i===lesson}">${n}</button>`}).join('')}</div>
+ <section class="card lesson"><div class="row">${title(lesson===8?'book':'code',escapeText(src.dataset.title))}${total?`<span class="tag" id="lcount">${done} / ${total} bước</span>`:''}</div>
+ ${task?`<div class="taskLine"><div><small>Việc chính</small><p>${escapeText(task)}</p></div>${canPlan?`<button class="ghost" data-a="toTask">${icon('plus')}Thêm vào Kế hoạch sáng</button>`:''}</div>`:''}
+ ${art.innerHTML}</section>`;
+}
+function lockPaint(){
+ if(!$('#lockInfo'))return;
+ let m=focusToday(),p=Math.min(1,m/LOCK);
+ $('#lockBar').style.width=100*p+'%';
+ $('#lockInfo').textContent=m===Infinity?'Đã hết kỳ detox, lời giải mở tự do.':'Đã tập trung '+Math.floor(Math.min(m,LOCK))+' / '+LOCK+' phút hôm nay';
+ $('#revealBtn').disabled=m<LOCK;
+}
+async function copyCode(b){
+ let pre=b.previousElementSibling,text=pre.textContent.trim();
+ try{await navigator.clipboard.writeText(text);notify('Đã sao chép')}
+ catch{let r=document.createRange();r.selectNodeContents(pre);getSelection().removeAllRanges();getSelection().addRange(r);notify('Đã chọn sẵn, nhấn Ctrl+C')}
+}
+function rulePage(){
+ return heading('Luật detox','Chỉnh trực tiếp từng mục. Mọi thay đổi được lưu trên máy.')+`<div class="cols"><section class="card stack">${title('book','Quy tắc 7 ngày')}
+ ${ruleTitles.map((n,i)=>`<label class="field">${n}<textarea rows="${i===3?5:2}" data-rule="${i}">${escapeText(data.rules[i])}</textarea></label>`).join('')}
+ </section><div class="stack"><section class="card stack">${title('leaf','Hoạt động thay thế')}
+ <label class="field">Mỗi dòng một hoạt động<textarea rows="10" id="ideas" placeholder="Đi bộ một vòng">${escapeText(data.ideas)}</textarea></label>
+ <p class="sub">Khi bấm “Đang thèm”, app chọn ngẫu nhiên một dòng. Nếu để trống, app dùng danh sách mặc định.</p></section>
+ <section class="card stack">${title('edit','Cá nhân')}
+ <label class="field">Tên hiển thị<input id="name" maxlength="30" value="${escapeText(data.name)}" placeholder="Để trống nếu không cần"></label>
+ <div><b>Mẫu sổ giấy</b><p class="sub" style="margin:4px 0 12px">7 trang, mỗi ngày một trang. Ghi sổ buổi sáng và trong ngày, tối mới mở app.</p><button class="ghost" data-a="print">${icon('print')}In mẫu sổ</button></div></section>
+ <section class="card stack">${title('flame','Cách tính chuỗi')}<p>Hoàn thành đủ 7 mục và không ghi nhận lần phạm luật nào trong ngày để nối chuỗi. Nếu lỡ phạm luật, chuỗi sẽ ngắt. App vẫn giữ mọi ghi chép.</p><p class="sub">Số lần lỡ lời được theo dõi riêng. Khi sửa luật, 7 mục trong checklist vẫn giữ nguyên.</p></section></div></div>`;
+}
+const metrics=[
+ ['Điểm tập trung',d=>d.rating,'#356de3',10],['Giờ ngủ',d=>d.sleep,'#8570d5',8],['Khối tập trung',d=>d.focus.length,'#139688',1],['Số lần thèm',d=>d.urges.length,'#dc8739',1],['Số lần lỡ lời',d=>d.words,'#cd6384',1],
+ // Có = 100, Một phần = 50, Chưa = 0. Ngày chưa trả lời không tính.
+ ['Hoàn thành việc chính (%)',d=>d.review.status?{yes:100,partial:50,no:0}[d.review.status]:null,'#3d9a52',100,true]];
+function summary(){
+ let values=metrics.map(([name,f])=>days().map((d,i)=>!demo()&&i>today?null:f(d)));
+ let lessons=days().map((d,i)=>[d.review.lesson.trim(),i]).filter(([t,i])=>t&&(demo()||i<=today));
+ return heading('Tổng kết', (demo()?'Dữ liệu dùng thử · ':'')+RANGE+' · Dấu “—” là chưa có dữ liệu.')+`<div class="pair">${metrics.map(([name,f,color,base,avg],j)=>{
+ let max=Math.max(base,...values[j]),got=values[j].filter(v=>v!==null);
+ return `<section class="card"><h2>${name}</h2><div class="plot" style="--bar:${color}">${values[j].map((v,i)=>`<div class="col"><b>${fmt(v)}</b><div class="track"><i style="height:${v===null?0:100*v/max}%"></i></div><span>${i+D0}/12</span></div>`).join('')}</div>${avg?`<p class="caption">${got.length?'Trung bình '+fmt(got.reduce((s,v)=>s+v,0)/got.length)+'% · '+got.length+' ngày có ghi':'Chưa có ngày nào trả lời “Xong việc chính chưa?”.'}</p>`:''}</section>`}).join('')}
+ <section class="card"><h2>Ngày đầu và ngày cuối</h2><table><thead><tr><th>Chỉ số</th><th>${D0}/12</th><th>${D0+6}/12</th><th>Chênh lệch</th></tr></thead><tbody>
+ ${metrics.map(([n],j)=>{let a=values[j][0],b=values[j][6],diff=a===null||b===null?null:Math.round((b-a)*100)/100;return `<tr><td>${n}</td><td>${fmt(a)}</td><td>${fmt(b)}</td><td>${diff>0?'+':''}${fmt(diff)}</td></tr>`}).join('')}</tbody></table></section>
+ <section class="card"><h2>Điều rút ra</h2>${lessons.map(([t,i])=>`<div class="listItem"><b>${i+D0}/12</b><p>${escapeText(t)}</p></div>`).join('')||'<p class="empty">Chưa có. Ghi một dòng mỗi tối trong Nhật ký tối.</p>'}</section></div>`;
+}
+function after(){
+ if(today<7)return `<section class="card center"><div class="tile">${icon('lock')}</div><h2>Sau detox</h2><p class="sub">Mở lúc 00:00 ngày ${AFTER}/2026 theo giờ trên máy.</p><p>Tại đây, ${who()?escapeText(who()):'bạn'} có thể đặt giới hạn dùng lại và chọn thói quen muốn giữ.</p></section>`;
+ let next=data.nextTasks.map((t,i)=>[t,i]).filter(([t])=>t.text.trim());
+ return heading('Sau detox','Chọn những gì muốn dùng lại và ghi giới hạn cụ thể cho từng mục.')+(next.length?`<section class="card morning">${title('sun','Việc chính ngày '+AFTER)}
+ ${next.map(([t,i])=>`<label class="check"><input type="checkbox" data-ndone="${i}" ${t.done?'checked':''}>${escapeText(t.text)}</label>`).join('')}</section>`:'')+`<div class="cols"><section class="card">${title('redo','Dùng lại có giới hạn')}
+ ${data.plan.map((p,i)=>`<div class="listItem"><div class="row"><label class="check"><input type="checkbox" data-use="${i}" ${p.use?'checked':''}>${escapeText(p.name)}</label><button class="icon" aria-label="Xóa mục" data-remove="plan" data-i="${i}">${icon('close')}</button></div>
+ ${p.use?`<input aria-label="Giới hạn" data-limit="${i}" placeholder="${i===0?'2 khung 20 phút/ngày':i===1?'Chỉ chơi cuối tuần':'Thời gian, tần suất…'}" value="${escapeText(p.limit)}">`:''}</div>`).join('')}
+ ${addRow('plan','Thêm mục dùng lại')}</section>
+ <section class="card">${title('leaf','Thói quen muốn giữ')}
+ ${data.habits.map((h,i)=>`<div class="row listItem"><label class="check"><input type="checkbox" data-keep="${i}" ${h.keep?'checked':''}>${escapeText(h.name)}</label><button class="icon" aria-label="Xóa thói quen" data-remove="habits" data-i="${i}">${icon('close')}</button></div>`).join('')}
+ ${addRow('habits','Thêm thói quen')}</section></div>`;
+}
+function addRow(type,name){return `<form class="flex" style="margin-top:16px" data-add="${type}"><input required placeholder="${name}" aria-label="${name}"><button class="primary">${icon('plus')}Thêm</button></form>`}
+function initHabits(){
+ if(today>=7&&!data.planReady){
+ data.habits=['Đi bộ hoặc vận động','Ngủ đủ giấc','Để điện thoại ngoài phòng ngủ','Viết nhật ký tối'].map(name=>({name,keep:false}));data.planReady=true;
+ }
+}
+function history(){
+ let d=chosen(),items=[...d.focus.map(r=>[r,'Tập trung · '+r.minutes+' phút']),...d.slips.map(r=>[r,'Phạm luật']),...d.urges.map(r=>[r,'Cơn thèm'])].sort((a,b)=>b[0].at-a[0].at);
+ modal('history','Hoạt động · '+(selected+D0)+'/12',`<div class="log">${items.map(([r,n])=>`<div class="listItem"><b>${hour(r.at)} · ${n}</b><p>${escapeText(r.text||'Chưa ghi nội dung')}</p>${r.idea?'<small>'+escapeText(r.idea)+'</small>':''}</div>`).join('')||'Chưa có hoạt động nào.'}</div>`);
+}
+const ideas=()=>{let a=data.ideas.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);return a.length?a:alternatives};
+function pick(last){let all=ideas().filter(x=>x!==last);return all.length?all[Math.floor(Math.random()*all.length)]:last}
+const urgeEntry=()=>{let u=data.urge;return (u.trial?data.trial:data.days)[u.i].urges.find(r=>r.at===u.at)};
+function startUrge(){
+ if(!data.urge&&!live())return;
+ if(!data.urge){
+  let at=Date.now();data.urge={at,until:at+600000,i:selected,trial:demo()};
+  chosen().urges.push({at,text:'',idea:pick()});save();render();
+ }
+ let r=urgeEntry();
+ modal('urge','Đang thèm',`<div id="urgeClock" role="timer"></div><div id="suggest"><span>${escapeText(r.idea)}</span><button class="icon" title="Đổi hoạt động" aria-label="Đổi hoạt động" data-a="shuffle">${icon('redo')}</button></div>
+ <label class="field">Bạn đang thèm gì?<input id="craving" value="${escapeText(r.text)}" placeholder="Ví dụ, xem TikTok"></label>
+ <p class="sub small">Đã ghi lúc ${hour(r.at)}. Bạn có thể đóng cửa sổ này, đồng hồ vẫn chạy.</p>
+ <button class="primary" data-a="close">Để đồng hồ chạy</button><button class="ghost" data-a="endUrge">Kết thúc sớm</button>`);
+ paintTime();$('#craving').focus();
+}
+function unlockAudio(){
+ try{audioCtx??=new AudioContext();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{})}catch{}
+}
+function chime(){
+ try{
+ unlockAudio();let c=audioCtx;
+ [523.25,659.25,783.99,1046.5].forEach((f,i)=>{
+ let t=c.currentTime+i*.19,o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.21,t+.035);g.gain.exponentialRampToValueAtTime(.0001,t+.95);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+1);
+ });
+ }catch{}
+}
+document.addEventListener('pointerdown',unlockAudio,{once:true});
+function timeString(ms){
+ let secs=Math.max(0,Math.ceil(ms/1000));return pad(Math.floor(secs/60))+':'+pad(secs%60);
+}
+function paintTime(){
+ let now=Date.now(),t=data.timer,u=data.urge;
+ if($('#remaining')){
+ let s=Math.max(0,Math.ceil(((demo()?begin:end)-now)/1000));
+ $('#remaining').textContent=today>=7?RANGE:(demo()?'Bắt đầu sau ':'Còn ')+Math.floor(s/86400)+' ngày '+pad(Math.floor(s/3600)%24)+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60);
+ }
+ if($('#clock'))$('#clock').textContent=timeString(t?(t.until?t.until-now:t.left):data.minutes*60000);
+ let target=t?.until||u?.until;
+ let tabTitle='Detox 7 · '+tabs[page];
+ if(target)tabTitle=timeString(target-now)+' · '+(t?.until?'Tập trung':'Đang thèm')+' · Detox 7';
+ if(document.title!==tabTitle)document.title=tabTitle;
+ if(u)for(let sel of ['#miniUrge','#urgeClock'])if($(sel))$(sel).textContent=timeString(u.until-now);
+ lockPaint();
+}
+function go(){
+ let t=data.timer,now=Date.now();
+ if(!t){
+ if(!live())return;
+ let input=$('#duration');if(input&&!mins(input.valueAsNumber)){input.required=true;input.reportValidity();input.focus();return}
+ let left=data.minutes*60000;
+ data.timer={left,until:now+left,task:data.task,minutes:data.minutes,i:selected,trial:demo()};
+ }else if(t.until){if(t.until<=now){tick();return}t.left=t.until-now;t.until=null}
+ else t.until=now+t.left;
+ unlockAudio();save();render();
+}
+// So sánh với thời điểm kết thúc thực để tránh sai lệch khi tab chạy nền.
+function tick(){
+ let now=Date.now(),changed=false,msg=[],sound=false;
+ let t=data.timer,u=data.urge;
+ if(t?.until&&t.until<=now){
+ let i=t.trial?t.i:dateIndex(t.until);
+ if((t.trial&&t.until<begin)||(!t.trial&&idx(i))){
+ (t.trial?data.trial:data.days)[i].focus.push({at:t.until,text:t.task,minutes:t.minutes});msg.push('Hoàn thành khối '+t.minutes+' phút · '+(i+D0)+'/12');
+ }else msg.push('Đã hết giờ. Khối kết thúc ngoài kỳ theo dõi.');
+ data.timer=null;changed=true;sound=true;
+ }
+ if(u&&u.until<=now){data.urge=null;changed=true;sound=true;if(modalKind==='urge')closeModal();msg.push('Đã qua 10 phút. Hít thở chậm rồi quay lại việc đang làm.')}
+ if(today!==dateIndex(now)){
+ let wasTrial=demo();today=dateIndex(now);selected=clamp(today);initHabits();changed=true;
+ if(wasTrial!==demo()||today>=7){data.timer=null;data.urge=null;data.task=''}
+ normalizeSession();closeModal();
+ }
+ if(changed){
+ save();
+ if(page===0||today!==lastDay){
+ let active=document.activeElement||document.body,pos=active.selectionStart;let id=active.id;
+ render();
+ if(id&&document.getElementById(id)&&!$('#modal').open){let el=document.getElementById(id);el.focus({preventScroll:true});if(pos!=null)el.setSelectionRange(pos,pos)}
+ }else if(page===3)render();
+ if(sound)chime();if(msg.length)notify(msg.join(' · '));
+ }
+ lastDay=today;paintTime();
+}
+let lastDay=today;
+function setPressed(b,on){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
+// Lưu từng thay đổi để vẫn giữ được nhật ký khi đóng tab đột ngột.
+document.addEventListener('input',e=>{
+ let el=e.target,a=el.dataset,v=el.value,d=chosen(),id=el.id;
+ if(a.check!=null&&editable()){
+ d.checks[+a.check]=el.checked;let n=d.checks.filter(Boolean).length;
+ $('#count').textContent=n+' / 7';$('#bar').style.width=100*n/7+'%';$('#streak').textContent=streak()+' ngày liên tiếp';$('.picked').classList.toggle('done',good(d));
+ }else if((id==='sleep'||id==='words')&&editable()){
+ if(!el.validity.valid){el.reportValidity();return}
+ d[id]=v===''?null:el.valueAsNumber;
+ }else if((id==='most'||id==='note')&&editable())d[id]=v;
+ else if(a.mtext!=null&&editable()){slot(d.morning.tasks,+a.mtext).text=v;$('#mdone'+a.mtext).disabled=!v.trim();morningSync()}
+ else if(a.mtime!=null&&editable()){slot(d.morning.tasks,+a.mtime).time=v;morningSync()}
+ else if(a.mdone!=null&&editable()){slot(d.morning.tasks,+a.mdone).done=el.checked;morningSync()}
+ else if((id==='ifThenIf'||id==='ifThenThen')&&editable())d.morning.ifThen[id==='ifThenIf'?'if':'then']=v;
+ else if(id==='practice'&&editable())d.morning.practice=v;
+ else if((id==='blocker'||id==='lesson')&&editable())d.review[id]=v;
+ else if(a.next!=null&&editable()){let tm=tomorrow();if(!tm)return;slot(tm.tasks,+a.next).text=v}
+ else if(id==='name')data.name=v;
+ else if(a.lstep!=null&&page===1){
+  let k=lesson+'.'+a.lstep;if(el.checked)data.learn[k]=true;else delete data.learn[k];
+  let n=stepsDone(lesson),t=stepTotal(lesson);$('#lcount').textContent=n+' / '+t+' bước';$('.lessonNav .on').classList.toggle('done',n===t);
+ }
+ else if(a.ndone!=null&&today>=7)slot(data.nextTasks,+a.ndone).done=el.checked;
+ else if(id==='task'){data.task=v;if(data.timer)data.timer.task=v}
+ else if(id==='duration'&&mins(el.valueAsNumber)){data.minutes=el.valueAsNumber;paintTime()}
+ else if(id==='ideas')data.ideas=v;
+ else if(a.rule!=null)data.rules[+a.rule]=v;
+ else if(id==='craving'&&data.urge)urgeEntry().text=v;
+ else if(a.use!=null&&today>=7){data.plan[+a.use].use=el.checked;render()}
+ else if(a.keep!=null&&today>=7)data.habits[+a.keep].keep=el.checked;
+ else if(a.limit!=null&&today>=7)data.plan[+a.limit].limit=v;
+ else return;
+ save();
+});
+document.addEventListener('change',e=>{
+ let el=e.target;if(['sleep','words'].includes(el.id)&&!el.validity.valid)el.value=chosen()[el.id]??'';
+ if(el.id==='file'&&el.files[0])readBackup(el.files[0]);
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();let el=e.target,kind=el.dataset.add;
+ if(kind&&today>=7){
+ let name=el.querySelector('input').value.trim();if(!name)return;
+ data[kind].push(kind==='plan'?{name,use:true,limit:''}:{name,keep:true});save();render();
+ }else if(el.id==='slipForm'&&editable()){
+ let now=new Date();let [h,m]=$('#slipTime').value.split(':').map(Number);
+ let at=+new Date(2026,11,D0+selected,h,m,now.getSeconds());
+ chosen().slips.push({at,text:$('#slipText').value.trim()});save();closeModal();render();notify('Đã ghi lại. Tiến trình vẫn còn nguyên. Quay lại ngay từ việc nhỏ tiếp theo nhé!');
+ }
+});
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b||b.disabled)return;
+ let a=b.dataset,d=chosen();
+ if(a.page!=null){page=+a.page;if(!page)selected=clamp(today);render();window.scrollTo(0,0);return}
+ if(a.day!=null){selected=+a.day;render();return}
+ if(a.score!=null&&editable()){
+ d.rating=d.rating===+a.score?null:+a.score;
+ document.querySelectorAll('[data-score]').forEach(el=>setPressed(el,+el.dataset.score===d.rating));save();return;
+ }
+ if(a.mood!=null&&editable()){let m=moods[+a.mood];d.moods=d.moods.includes(m)?d.moods.filter(x=>x!==m):[...d.moods,m];setPressed(b,d.moods.includes(m));save();return}
+ if(a.review&&editable()){
+ d.review.status=d.review.status===a.review?null:a.review;
+ document.querySelectorAll('[data-review]').forEach(el=>setPressed(el,el.dataset.review===d.review.status));
+ $('#blockerBox').hidden=!['partial','no'].includes(d.review.status);save();return;
+ }
+ if(a.lesson!=null){lesson=+a.lesson;render();$('.lessonNav').scrollIntoView({block:'nearest'});return}
+ if(a.pick!=null){let t=todayDay().morning.tasks[+a.pick];if(t){data.task=t.text.trim();if(data.timer)data.timer.task=data.task;if($('#task'))$('#task').value=data.task;save()}return}
+ if(a.min!=null&&!data.timer){data.custom=+a.min===0;if(!data.custom)data.minutes=+a.min;save();render();if(data.custom)$('#duration').select();return}
+ if(a.remove&&today>=7){if(confirm('Xóa mục này khỏi kế hoạch?')){data[a.remove].splice(+a.i,1);save();render()}return}
+ switch(a.a){
+ case 'go':go();break;
+ case 'stop':data.timer=null;save();render();notify('Đã dừng. Khối chưa hoàn thành không được cộng.');break;
+ case 'history':history();break;
+ case 'urge':unlockAudio();startUrge();break;
+ case 'shuffle':{let r=urgeEntry();r.idea=pick(r.idea);$('#suggest span').textContent=r.idea;save();break}
+ case 'endUrge':data.urge=null;save();closeModal();render();notify('Đã kết thúc đếm ngược và giữ lại ghi chép.');break;
+ case 'slip':if(editable())modal('slip','Lỡ phạm luật',`<form class="stack" id="slipForm"><label class="field">Thời điểm · ${selected+D0}/12<input id="slipTime" type="time" required value="${hour(Date.now())}"></label><label class="field">Chuyện gì đã xảy ra?<textarea id="slipText" rows="3" placeholder="Ví dụ, lướt mạng xã hội 5 phút"></textarea></label><p class="sub">Ghi lại để nhận ra tình huống dễ mất tập trung. Tiến trình của bạn vẫn được giữ.</p><button type="submit" class="primary">Ghi lại và quay lại</button></form>`);break;
+ case 'close':closeModal();break;
+ case 'export':exportData();break;
+ case 'import':$('#file').click();break;
+ case 'apply':applyBackup();break;
+ case 'print':closeModal();window.print();break;
+ case 'copy':copyCode(b);break;
+ case 'reveal':if(focusToday()>=LOCK){data.learn[lesson+'.open']=true;save();render()}break;
+ case 'toTask':{
+  let txt=lessonEl(lesson).dataset.task,tasks=todayDay().morning.tasks;
+  if(!(demo()||today>=0&&today<=6))break;
+  if(filled(tasks).some(t=>t.text.trim()===txt)){notify('Việc này đã có trong Kế hoạch sáng hôm nay.');break}
+  let i=[0,1,2].find(i=>!tasks[i]?.text.trim());
+  if(i===undefined){notify('Kế hoạch sáng hôm nay đã đủ 3 việc.');break}
+  let t=slot(tasks,i);t.text=txt;if(!t.time.trim())t.time='45 phút';save();notify('Đã thêm vào Kế hoạch sáng hôm nay.');break;
+ }
+ }
+});
+let pending;
+$('#data').onclick=()=>{
+ pending=null;
+ modal('data','Dữ liệu trên máy',`<p class="sub">Dữ liệu gắn với trình duyệt và vị trí file. Hãy sao lưu trước khi đổi máy, đổi tên file hoặc xóa dữ liệu trình duyệt.</p>
+ <button class="primary" data-a="export">${icon('download')}Xuất dữ liệu JSON</button>
+ <button class="ghost" data-a="import">${icon('upload')}Nhập dữ liệu JSON</button>
+ <input hidden type="file" id="file" accept=".json,application/json"><div id="status" role="status" hidden></div>
+ <button class="ghost" data-a="print">${icon('print')}In mẫu sổ giấy</button>
+ <p class="small sub">Bản sao gồm cả nhật ký, luật, dữ liệu thử và kế hoạch. Giữ file JSON ở nơi riêng tư.</p>`);
+};
+function exportData(){
+ let a=document.createElement('a'),url=URL.createObjectURL(new Blob([broken?raw:JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.href=url;a.download='detox7-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+async function readBackup(file){
+ let st=$('#status');pending=null;st.hidden=false;st.textContent='Đang kiểm tra…';
+ try{
+ if(file.size>15000000)throw Error();
+ let obj=migrate(JSON.parse((await file.text()).replace(/^\uFEFF/,'')));
+ if(!valid(obj))throw Error();
+ if(!st.isConnected)return;
+ pending=obj;st.innerHTML='<p>Bản sao hợp lệ. Nhập sẽ thay thế toàn bộ dữ liệu hiện tại, kể cả đồng hồ đang chạy.</p><button style="margin-top:10px" class="warning" data-a="apply">Xác nhận thay thế</button>';
+ }catch{st.textContent='File JSON không hợp lệ hoặc quá lớn. Dữ liệu hiện tại được giữ nguyên.'}
+ if($('#file'))$('#file').value='';
+}
+function applyBackup(){
+ if(!pending)return;
+ let prev=data,old=broken;
+ data=pending;broken=false;normalizeSession();initHabits();save();
+ if(!storageOK){data=prev;broken=old;$('#status').textContent='Không thể lưu bản sao. Dữ liệu hiện tại được giữ nguyên.';return}
+ pending=null;closeModal();render();tick();notify('Đã khôi phục dữ liệu.');
+}
+window.addEventListener('storage',e=>{
+ if(e.key!==key||!e.newValue)return;
+ try{let obj=migrate(JSON.parse(e.newValue));if(valid(obj)){data=obj;raw=e.newValue;closeModal();render()}}catch{}
+});
+function normalizeSession(){
+ const t=data.timer;
+ // Chỉ giữ phiên cũ khi cần ghi nhận khối đã hoàn tất trong kỳ.
+ if(t&&(t.trial!==demo()||today>=7)&&!(t.until&&t.until<=Date.now()))data.timer=null;
+ if(data.urge&&(data.urge.trial!==demo()||today>=7))data.urge=null;
+ if(!demo()&&!data.started){if(!t||t.trial)data.task='';data.started=true}
+}
+// Mẫu sổ giấy: 7 trang, chỉ hiện khi in (@media print).
+function sheets(){
+ const ln=(label,extra='')=>`<div class="ln"><b>${label}</b><span></span>${extra}</div>`;
+ return dates.map((_,i)=>`<section class="sheet"><div class="sh"><b>Ngày ${i+D0}/12</b><span>Ngày thứ ${i+1}/7</span><small>Detox 7</small></div>
+ <h3>Sáng</h3>${[1,2,3].map(n=>`<div class="ln"><b>Việc chính ${n}:</b><span></span><b>Giờ:</b><span class="s"></span></div>`).join('')}
+ <div class="ln"><b>Nếu</b><span></span><b>thì</b><span></span></div>${ln('Tập hôm nay:')}
+ <h3>Trong ngày</h3><div class="ln"><b>Thèm (gạch mỗi lần):</b><span class="free"></span></div>
+ <div class="ln"><b>Khối tập trung:</b><em>☐ &nbsp;☐ &nbsp;☐ &nbsp;☐ &nbsp;☐ &nbsp;☐</em></div>
+ <div class="ln"><b>Tin nhắn (chỉ 2 mốc):</b><em>☐ 11:00 &nbsp; ☐ 21:00 &nbsp;&nbsp; Mở ngoài giờ: ____ lần</em></div>
+ <ul class="cl">${checks.map(c=>'<li>☐ '+c+'</li>').join('')}</ul>
+ <h3>Tối</h3><div class="ln"><b>Xong việc chính?</b><em>Có / Một phần / Chưa — vướng ở:</em><span></span></div>
+ <div class="ln"><b>Tập trung:</b><em>____ /10</em><b>&nbsp; Lỡ lời:</b><em>____ lần</em><b>&nbsp; Ngủ:</b><em>____ giờ</em></div>
+ ${ln('Rút ra:')}${ln(i<6?'Việc chính ngày mai:':'Việc chính ngày '+AFTER+':')}<div class="ln"><span></span></div></section>`).join('');
+}
+$('#print').innerHTML=sheets();
+normalizeSession();
+initHabits();save();render();tick();
+setInterval(tick,400);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+// Khi chạy trên web (không phải mở file): cho phép cài thành app và dùng offline.
+if(/^https?:$/.test(location.protocol)){
+ const m=document.createElement('link');m.rel='manifest';m.href='manifest.webmanifest';document.head.append(m);
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
